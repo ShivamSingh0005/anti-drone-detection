@@ -1,0 +1,190 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              🚀 GITHUB REPOSITORY SETUP GUIDE 🚀                           ║
+║                  Anti-Drone Detection System                               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 STEP-BY-STEP GITHUB SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Create GitHub Repository
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open browser and go to: https://github.com/ShivamSingh0005
+2. Click "+" in top-right → "New repository"
+3. Repository settings:
+   - Name: anti-drone-detection
+   - Description: AI-powered anti-drone detection system using YOLOv8/YOLOv11
+   - Visibility: Public (or Private if preferred)
+   - ❌ DO NOT initialize with README, .gitignore, or license
+      (we already have these files!)
+4. Click "Create repository"
+
+STEP 2: Initialize Local Git Repository
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open Command Prompt in this folder and run:
+
+cd /d "C:\Users\LENOVO\Downloads\yolo_trained_model_surveillance_system-main\edge_system"
+git init
+git branch -M main
+
+STEP 3: Configure Git (if not done)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+git config --global user.name "ShivamSingh0005"
+git config --global user.email "shivamjsingh2112@gmail.com"
+
+STEP 4: Add Files to Git
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+git add .
+git commit -m "Initial commit: Anti-drone detection system with YOLOv8n/YOLOv11n models"
+
+STEP 5: Connect to GitHub Repository
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+git remote add origin https://github.com/ShivamSingh0005/anti-drone-detection.git
+
+STEP 6: Push to GitHub
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+git push -u origin main
+
+(You may be prompted for GitHub credentials)
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️ IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════════════════
+
+MODEL FILES (.pt):
+• Model files are in .gitignore (too large for GitHub)
+• GitHub has 100MB file size limit
+• Options for sharing models:
+  1. Use Git LFS (Large File Storage)
+  2. Upload to Google Drive and add link in README
+  3. Use GitHub Releases to attach model files
+
+LARGE FILES EXCLUDED:
+✓ *.pt (model weights)
+✓ runs/ (training outputs - except structure)
+✓ node_modules/ (can be reinstalled)
+✓ dataset/ (training data)
+✓ Videos, images, recordings
+
+INCLUDED FILES:
+✓ Source code (.py, .js, .html)
+✓ Configuration files
+✓ Documentation (.txt, .md)
+✓ Scripts (.bat)
+✓ Requirements files
+✓ Frontend assets
+
+═══════════════════════════════════════════════════════════════════════════════
+🔐 AUTHENTICATION OPTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Personal Access Token (Recommended)
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token" → "Generate new token (classic)"
+3. Select scopes: repo, workflow
+4. Copy token
+5. Use token as password when pushing
+
+OPTION 2: GitHub CLI
+1. Install: https://cli.github.com/
+2. Run: gh auth login
+3. Follow prompts
+
+OPTION 3: SSH Key
+1. Generate: ssh-keygen -t ed25519 -C "shivamjsingh2112@gmail.com"
+2. Add to GitHub: https://github.com/settings/keys
+3. Use SSH URL: git@github.com:ShivamSingh0005/anti-drone-detection.git
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 UPLOADING MODEL FILES (OPTIONAL)
+═══════════════════════════════════════════════════════════════════════════════
+
+METHOD 1: Git LFS (Large File Storage)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Install Git LFS: https://git-lfs.github.com/
+git lfs install
+git lfs track "*.pt"
+git add .gitattributes
+git add yolov8n_4class_best.pt
+git commit -m "Add trained model"
+git push
+
+METHOD 2: GitHub Releases
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Go to repository on GitHub
+2. Click "Releases" → "Create a new release"
+3. Tag: v1.0.0
+4. Title: "Initial Release - Trained Models"
+5. Attach model files (.pt files)
+6. Publish release
+
+METHOD 3: External Storage
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Upload to Google Drive / OneDrive
+2. Get shareable link
+3. Add download links to README.md
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 AFTER PUSHING TO GITHUB
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ Verify files uploaded: https://github.com/ShivamSingh0005/anti-drone-detection
+2. ✅ Check README displays properly
+3. ✅ Add topics/tags: machine-learning, yolo, computer-vision, drone-detection
+4. ✅ Add description in repository settings
+5. ✅ Enable GitHub Pages (if want documentation site)
+6. ✅ Add model download links in README
+7. ✅ Create release with model files
+8. ✅ Add screenshots/demo GIFs
+
+═══════════════════════════════════════════════════════════════════════════════
+🔄 FUTURE UPDATES
+═══════════════════════════════════════════════════════════════════════════════
+
+To update repository after changes:
+
+git add .
+git commit -m "Description of changes"
+git push
+
+═══════════════════════════════════════════════════════════════════════════════
+📝 COMPLETE COMMAND SEQUENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+Copy and run these commands in order:
+
+cd /d "C:\Users\LENOVO\Downloads\yolo_trained_model_surveillance_system-main\edge_system"
+git init
+git branch -M main
+git add .
+git commit -m "Initial commit: Anti-drone detection system"
+git remote add origin https://github.com/ShivamSingh0005/anti-drone-detection.git
+git push -u origin main
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ SUCCESS INDICATORS
+═══════════════════════════════════════════════════════════════════════════════
+
+After successful push, you should see:
+✓ Files visible on GitHub
+✓ README.md rendered with formatting
+✓ Green checkmark next to latest commit
+✓ File count matches your local files
+✓ Commit history shows your commit
+
+Repository URL:
+https://github.com/ShivamSingh0005/anti-drone-detection
+
+═══════════════════════════════════════════════════════════════════════════════
+

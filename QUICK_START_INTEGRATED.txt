@@ -1,0 +1,175 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              🚀 QUICK START - INTEGRATED THREAT DETECTION 🚀               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+⚡ 3-STEP QUICK START
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Start All Services
+   Double-click: START_WITH_SDR.bat
+   
+   Wait for all 5 services to start:
+   ✓ Frontend Server (Port 8080)
+   ✓ ML Service (Port 5001)
+   ✓ Backend API (Port 5000)
+   ✓ Email Server (Port 3000)
+   ✓ SDR Service (Port 5002)
+
+STEP 2: Configure Email
+   1. Browser opens automatically at http://localhost:8080
+   2. Click "Set Email Address" button
+   3. Enter: reeddhijitdeb@gmail.com (or your email)
+   4. Click OK
+
+STEP 3: Start Detection
+   1. Click "Start Detection" button
+   2. Allow camera access
+   3. System automatically detects threats and sends emails!
+
+═══════════════════════════════════════════════════════════════════════════════
+📧 AUTO EMAIL ALERTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ENABLED BY DEFAULT
+   - Each unique threat detected → Email sent automatically
+   - Includes snapshot image with detection boxes
+   - Threat severity: LOW, MEDIUM, HIGH, CRITICAL
+
+✅ SMART DETECTION
+   - Each threat alerted ONCE
+   - After 60 seconds, can alert again
+   - No duplicate emails for same threat
+
+✅ WHAT TRIGGERS EMAILS
+   - Visual threats: Person, Car, Drone, etc. (confidence > 60%)
+   - Trained model: Animal, Militant, UAV-Drone, Forest
+   - Correlated threats: Visual + RF signals (CRITICAL)
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DETECTION MODES
+═══════════════════════════════════════════════════════════════════════════════
+
+🌟 ALL Objects Mode (DEFAULT - RECOMMENDED)
+   - Detects EVERYTHING at once
+   - 80+ everyday objects (bottles, bags, phones, laptops)
+   - 4 surveillance classes (Animal, Militant, UAV-Drone, Forest)
+   - Best accuracy and coverage
+
+⭐ Trained Model Only
+   - 4 surveillance classes only
+   - 92.96% mAP accuracy
+   - Does NOT detect everyday objects
+
+🌐 Web Models (COCO-SSD, YOLOv8, Hybrid)
+   - 80+ everyday objects only
+   - Does NOT detect surveillance classes
+
+═══════════════════════════════════════════════════════════════════════════════
+📡 SDR / RF DETECTION
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ HARDWARE MODE (RTL-SDR Connected)
+   - Real RF signal scanning
+   - Frequency: 24-1766 MHz
+   - Detects: Walkie-talkies, Cellular, FM, Aviation
+
+✅ THREAT CORRELATION
+   - Visual Drone + RF Control Signal = CRITICAL ALERT
+   - Visual Person + RF Walkie-talkie = HIGH ALERT
+   - Automatic email sent for correlated threats
+
+✅ CONTROLS
+   - "Refresh RF Data" - Update RF detections
+   - "Manual RF Scan" - Scan 400-470 MHz range
+
+═══════════════════════════════════════════════════════════════════════════════
+🎮 USEFUL BUTTONS
+═══════════════════════════════════════════════════════════════════════════════
+
+Email Controls:
+   📧 Set Email Address - Configure recipient
+   📨 Test Email Alert - Send test email
+   🔄 Reset Detected Threats - Clear alerted threats list
+
+Detection Controls:
+   ▶️ Start Detection - Begin threat detection
+   ⏹️ Stop Detection - Stop detection
+   📸 Capture Snapshot - Take photo
+
+Map Controls:
+   🗺️ Clear Map Markers - Remove threat markers
+   🔥 Show Threat Heatmap - Display threat zones
+   🧹 Clear Heatmap - Remove heatmap
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 TIPS & TRICKS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Use ALL Objects Mode for best results
+✓ Lower confidence threshold (slider) to detect more objects
+✓ Increase FPS (slider) for faster detection
+✓ Check "Alerted Threats" count to see how many unique threats detected
+✓ Click "Reset Detected Threats" to re-alert for same threats
+✓ Press Ctrl+F5 if SDR shows "Not Available" after starting service
+✓ Check browser console (F12) for detailed logs
+
+═══════════════════════════════════════════════════════════════════════════════
+🐛 COMMON ISSUES
+═══════════════════════════════════════════════════════════════════════════════
+
+ISSUE: SDR shows "Not Available"
+   → Press Ctrl+F5 to hard refresh browser
+
+ISSUE: Email not sending
+   → Check if email server is running (Terminal 4)
+   → Verify email address is configured
+   → Click "Test Email Alert" to test
+
+ISSUE: No threats detected
+   → Lower confidence threshold (slider)
+   → Try different objects (person, bottle, phone)
+   → Check if camera is working
+
+ISSUE: Too many emails
+   → System prevents duplicates automatically
+   → Each threat alerted once per 60 seconds
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 MONITORING
+═══════════════════════════════════════════════════════════════════════════════
+
+Statistics Panel (Right Side):
+   - Total Detections: All objects detected
+   - Threats: High-confidence threats
+   - Current FPS: Detection speed
+   - Avg Confidence: Detection accuracy
+
+Email Status:
+   - Status: Active ✓ / Not Configured
+   - Methods: Email (your-email@gmail.com)
+   - Alerted Threats: Count of unique threats
+
+SDR Status:
+   - SDR Active - Threat: LOW/MEDIUM/HIGH
+   - Total Detections: RF signals found
+   - Drone: Drone control signals
+   - Comm: Communication signals
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 YOU'RE READY!
+═══════════════════════════════════════════════════════════════════════════════
+
+Your integrated surveillance system is ready to detect threats and send
+automatic email alerts!
+
+1. Start services: START_WITH_SDR.bat
+2. Configure email: Click "Set Email Address"
+3. Start detection: Click "Start Detection"
+4. Monitor threats: Check email for alerts!
+
+For detailed documentation, see: COMPLETE_SYSTEM_READY.txt
+
+═══════════════════════════════════════════════════════════════════════════════

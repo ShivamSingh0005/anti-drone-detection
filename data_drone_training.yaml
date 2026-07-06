@@ -1,0 +1,12 @@
+# Drone Detection Dataset Configuration
+path: C:\Users\LENOVO\OneDrive\Desktop\anti-drone detection
+train: Images/Images/Train
+val: Images/Images/Valid
+test: Images/Images/Test
+
+# Classes
+names:
+  0: UAV-Drone
+
+# Number of classes
+nc: 1

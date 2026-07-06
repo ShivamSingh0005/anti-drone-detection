@@ -1,0 +1,217 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              📧 EMAIL ALERT SETUP GUIDE 📧                   ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ Email alerts are ALREADY BUILT-IN and ready to use!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 HOW TO ENABLE EMAIL ALERTS (2 STEPS):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Configure Your Email in the Website
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open the website: http://localhost:8080
+
+2. Look at the RIGHT SIDE control panel
+
+3. Find the "Email Alerts" section
+
+4. Click the green button: "Set Email Address"
+
+5. Enter your email address in the popup
+
+6. Click OK
+
+✅ Done! Email alerts are now active!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 2: Test Email Alerts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. In the same "Email Alerts" section
+
+2. Click: "Test Email Alert" button
+
+3. Check your email inbox
+
+4. You should receive a test alert!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 WHAT TRIGGERS EMAIL ALERTS:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Automatic alerts are sent when these are detected:
+
+🔴 CRITICAL THREATS (Immediate Alert):
+  - Militant (armed personnel)
+  - UAV-Drone
+  - Airplane
+
+🟡 HIGH THREATS (Alert):
+  - Person (with high confidence)
+
+🟠 MEDIUM THREATS (Alert):
+  - Car, Truck, Bus, Motorcycle
+  - Animal (wildlife)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ EMAIL ALERT FEATURES:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Automatic Detection
+   - System automatically sends alerts when threats detected
+   - No manual action needed
+
+✅ Smart Cooldown
+   - 60 second cooldown between alerts
+   - Prevents spam from same threat
+
+✅ Unique Threat Tracking
+   - Each unique threat triggers ONE alert
+   - Same threat won't alert again for 5 minutes
+   - Prevents duplicate alerts
+
+✅ Rich Email Content
+   - Threat type and confidence
+   - Severity level
+   - Detection time
+   - Location coordinates
+   - Snapshot image (if available)
+
+✅ Reset Option
+   - Click "Reset Detected Threats" to clear history
+   - Allows same threats to trigger alerts again
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 EMAIL ALERT STATUS:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check the "Email Alerts" section in the control panel to see:
+
+• Status: Active ✓ / Not Configured
+• Methods: Email (your-email@example.com)
+• Cooldown: 60 seconds
+• Alerted Threats: Count of unique threats detected
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 EXAMPLE EMAIL ALERT:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Subject: 🚨 THREAT ALERT: PERSON Detected
+
+Body:
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│  🚨 THREAT ALERT                                           │
+│                                                             │
+│  Threat Detected                                            │
+│                                                             │
+│  Type:        person                                        │
+│  Confidence:  85%                                           │
+│  Severity:    HIGH                                          │
+│  Time:        2026-04-07 01:23:45                          │
+│  Location:    28.6139, 77.2090                             │
+│                                                             │
+│  [Snapshot Image]                                           │
+│                                                             │
+│  This is an automated alert from your                       │
+│  Drone Defense System.                                      │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Not receiving emails?"
+
+1. Check spam/junk folder
+2. Verify email address is correct
+3. Click "Test Email Alert" to verify
+4. Check browser console (F12) for errors
+
+"Too many alerts?"
+
+1. Increase cooldown period in config
+2. Adjust confidence threshold higher
+3. Use "Reset Detected Threats" to clear
+
+"Want to disable alerts temporarily?"
+
+1. Just don't configure email
+2. Or close the browser tab
+3. Alerts only work when detection is active
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ ADVANCED CONFIGURATION:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+To customize email settings, edit:
+  edge_system/frontend/config.js
+
+Available settings:
+  - cooldownPeriod: Time between alerts (ms)
+  - uniqueThreatTimeout: Time before same threat alerts again
+  - autoSendAlerts: Enable/disable auto alerts
+  - threatObjects: Which objects trigger alerts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 QUICK CHECKLIST:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Website is open (http://localhost:8080)
+□ Clicked "Set Email Address" button
+□ Entered your email
+□ Clicked "Test Email Alert"
+□ Received test email
+□ Started detection
+□ System is monitoring for threats
+
+✅ Email alerts are now active!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 TIPS:
+
+• Email alerts work with ALL detection modes
+• Use "ALL Objects Mode" for comprehensive monitoring
+• Lower confidence threshold to catch more threats
+• Check "Alerted Threats" count to see activity
+• Use "Reset Detected Threats" to start fresh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 SUMMARY:
+
+Email alerts are ALREADY WORKING in your system!
+
+Just:
+1. Click "Set Email Address" in the website
+2. Enter your email
+3. Start detection
+
+That's it! You'll receive automatic alerts when threats are detected.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your email alert system is ready! 📧✅

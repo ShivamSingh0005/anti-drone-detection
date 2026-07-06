@@ -1,0 +1,64 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     🛡️  THREAT DETECTION SYSTEM - QUICK REFERENCE  🛡️        ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ SYSTEM IS RUNNING!
+
+🌐 WEBSITE URL:
+   http://localhost:8080
+
+📡 BACKEND API:
+   http://localhost:5000
+
+🎯 QUICK START:
+   1. Website should be open in your browser
+   2. Click "Start Detection" button
+   3. Allow camera access when prompted
+   4. AI will detect threats automatically!
+
+📧 EMAIL ALERTS:
+   - Click "Set Email Address" button
+   - Enter your email
+   - Alerts sent automatically for each unique threat
+
+🎨 DETECTION MODES:
+   - COCO-SSD: Fast general detection
+   - YOLOv8: Advanced accurate detection  
+   - Hybrid: Best of both (RECOMMENDED)
+
+🔧 FEATURES:
+   ✓ Real-time AI threat detection
+   ✓ Live threat map with markers
+   ✓ Email alerts
+   ✓ Threat heatmap
+   ✓ Statistics & analytics
+   ✓ Voice alerts
+   ✓ Snapshot capture
+
+🛑 TO STOP:
+   Close the terminal windows or press Ctrl+C
+
+📊 SERVER STATUS:
+   Backend:  ✅ Running on port 5000
+   Frontend: ✅ Running on port 8080
+
+💡 TIPS:
+   - Use Chrome/Firefox/Edge for best results
+   - Ensure good lighting for better detection
+   - Adjust confidence threshold in settings
+   - Check browser console (F12) if issues occur
+
+🔍 TROUBLESHOOTING:
+   Camera not working?
+   → Check browser permissions
+   → Refresh the page
+   → Try different browser
+
+   Detection not starting?
+   → Wait for AI models to load (10-30 seconds)
+   → Check internet connection
+   → Look for errors in browser console (F12)
+
+═══════════════════════════════════════════════════════════════
+
+Enjoy your AI-powered surveillance system! 🚀

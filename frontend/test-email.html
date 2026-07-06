@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Alert Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0a0f0d;
+            color: #00ff88;
+        }
+        .container {
+            background: #1a472a;
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #00ff88;
+        }
+        h1 {
+            text-align: center;
+            color: #00ff88;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #00ff88;
+            border-radius: 5px;
+            background: #0a0f0d;
+            color: #00ff88;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(45deg, #00ff88, #00aa44);
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        .success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+        .error {
+            background: rgba(255, 68, 68, 0.2);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+        }
+        .info {
+            background: rgba(68, 136, 255, 0.2);
+            border: 2px solid #4488ff;
+            color: #4488ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Email Alert Test</h1>
+        <p style="text-align: center; color: #a0c4a0;">Test the email alert system</p>
+        
+        <input type="email" id="emailInput" placeholder="Enter your email address" />
+        
+        <button onclick="sendTestEmail()">Send Test Email</button>
+        
+        <div id="status" class="status"></div>
+        
+        <div style="margin-top: 30px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 5px; font-size: 14px;">
+            <p><strong>Email Server:</strong> http://localhost:3000</p>
+            <p><strong>Status:</strong> <span id="serverStatus">Checking...</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Check server status on load
+        async function checkServerStatus() {
+            try {
+                const response = await fetch('http://localhost:3000/api/health');
+                const data = await response.json();
+                document.getElementById('serverStatus').textContent = '✅ Online';
+                document.getElementById('serverStatus').style.color = '#00ff88';
+            } catch (error) {
+                document.getElementById('serverStatus').textContent = '❌ Offline';
+                document.getElementById('serverStatus').style.color = '#ff4444';
+            }
+        }
+
+        async function sendTestEmail() {
+            const email = document.getElementById('emailInput').value;
+            const statusDiv = document.getElementById('status');
+            
+            if (!email) {
+                showStatus('Please enter an email address', 'error');
+                return;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showStatus('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            showStatus('Sending test email...', 'info');
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/send-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        to: email,
+                        subject: '🚨 TEST ALERT - Drone Defense System',
+                        body: `This is a test email from your Drone Defense System.\n\nTime: ${new Date().toLocaleString()}\n\nIf you received this email, your email alerts are working correctly!`,
+                        threatLevel: 'HIGH'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStatus(`✅ Test email sent successfully to ${email}! Check your inbox (and spam folder).`, 'success');
+                } else {
+                    showStatus(`❌ Failed to send email: ${result.error || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Error: ${error.message}. Make sure email server is running on port 3000.`, 'error');
+            }
+        }
+        
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.style.display = 'block';
+        }
+        
+        // Check server status on load
+        checkServerStatus();
+    </script>
+</body>
+</html>

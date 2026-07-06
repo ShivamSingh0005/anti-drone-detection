@@ -1,0 +1,14 @@
+# Custom Anti-Drone Detection Dataset Configuration
+path: C:\Users\LENOVO\OneDrive\Desktop\anti-drone detection\Images
+
+# Image directories (labels are in parallel 'labels' subdirectories)
+train: Train
+val: Valid
+test: Test
+
+# Classes - based on Anti-UAV dataset
+names:
+  0: UAV-Drone
+
+# Number of classes
+nc: 1

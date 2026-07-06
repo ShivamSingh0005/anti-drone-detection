@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced ML Detection - Drone Defense System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- TensorFlow.js and Detection Models -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+
+    <!-- YOLO Model Support -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.min.js"></script>
+
+    <!-- Socket.IO Client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- Leaflet.js for Maps -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a472a;
+            --accent-color: #00ff88;
+            --warning-color: #ff4444;
+            --dark-bg: #0a0f0d;
+            --text-light: #e8f5e8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #050807 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(90deg, var(--primary-color), #2d5a3d);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid var(--accent-color);
+        }
+
+        .header h1 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .model-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .model-btn {
+            padding: 8px 20px;
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid var(--accent-color);
+            border-radius: 20px;
+            color: var(--accent-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .model-btn.active {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .video-loading i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: spin 2s linear infinite;
+        }
+
+        .video-loading p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #videoElement {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        #detectionCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .threat-level {
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            border: 2px solid;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .threat-low {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .threat-medium {
+            border-color: #ff8800;
+            color: #ff8800;
+        }
+
+        .threat-high {
+            border-color: var(--warning-color);
+            color: var(--warning-color);
+            animation: pulse 1s infinite;
+        }
+
+        .controls-panel {
+            background: linear-gradient(135deg, var(--primary-color), #2d5a3d);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--accent-color);
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .control-section {
+            margin-bottom: 25px;
+        }
+
+        .control-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-color), #00aa44);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #a0c4a0;
+            margin-top: 5px;
+        }
+
+        .slider-container {
+            margin: 15px 0;
+        }
+
+        .slider-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            text-align: center;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .map-container {
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+            height: 400px;
+            position: relative;
+        }
+
+        #liveMap {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .map-overlay h4 {
+            color: var(--accent-color);
+            margin: 0 0 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .map-overlay p {
+            margin: 3px 0;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .leaflet-popup-content-wrapper {
+            background: linear-gradient(135deg, var(--primary-color), #2d5a3d);
+            color: var(--text-light);
+            border: 2px solid var(--accent-color);
+        }
+
+        .leaflet-popup-content {
+            margin: 10px;
+        }
+
+        .leaflet-popup-tip {
+            background: var(--primary-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #00aa44);
+            transition: width 0.3s ease;
+        }
+
+        .model-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .model-info p {
+            margin: 5px 0;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1><i class="fas fa-brain"></i> AI Threat Detection System</h1>
+        <p style="color: #a0c4a0; margin-top: 10px;">Hybrid Detection: COCO-SSD + YOLOv8</p>
+        <div class="model-selector">
+            <button class="model-btn" id="cocoBtn" onclick="switchModel('coco')" title="Detects 80+ everyday objects: bottles, bags, phones, laptops, etc.">
+                <i class="fas fa-cube"></i> COCO-SSD
+            </button>
+            <button class="model-btn" id="yoloBtn" onclick="switchModel('yolo')" title="Enhanced detection for 80+ everyday objects">
+                <i class="fas fa-bolt"></i> YOLOv8
+            </button>
+            <button class="model-btn" id="hybridBtn" onclick="switchModel('hybrid')" title="Best for everyday objects - bottles, bags, phones, laptops, etc.">
+                <i class="fas fa-layer-group"></i> Hybrid Mode
+            </button>
+            <button class="model-btn" id="trainedBtn" onclick="switchModel('trained')" style="background: linear-gradient(45deg, #ff8800, #ff4444); border-color: #ff8800;" title="Surveillance only: Animal, Forest, Militant, UAV-Drone (Does NOT detect bottles/bags)">
+                <i class="fas fa-star"></i> Trained Model (92.96% mAP)
+            </button>
+            <button class="model-btn active" id="combinedBtn" onclick="switchModel('combined')" style="background: linear-gradient(45deg, #00ff88, #00aa44, #ff8800); border-color: #00ff88;" title="BEST: Detects EVERYTHING - Everyday objects + Surveillance threats">
+                <i class="fas fa-infinity"></i> ALL Objects Mode
+            </button>
+        </div>
+        <p style="color: #a0c4a0; margin-top: 10px; font-size: 0.9rem; text-align: center;">
+            💡 <strong>Recommended:</strong> Use "ALL Objects Mode" to detect everything at once!
+        </p>
+    </div>
+
+    <div class="main-grid">
+        <div class="left-column">
+            <div class="video-container">
+                <div class="video-loading" id="videoLoading">
+                    <i class="fas fa-circle-notch"></i>
+                    <p>Click "Start Detection" to begin</p>
+                </div>
+                <video id="videoElement" autoplay playsinline></video>
+                <canvas id="detectionCanvas"></canvas>
+                <div class="video-overlay">
+                    <div class="threat-level threat-low" id="threatLevel">
+                        <i class="fas fa-shield-alt"></i> THREAT: LOW
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map-overlay">
+                    <h4><i class="fas fa-map-marker-alt"></i> Live Surveillance Map</h4>
+                    <p id="mapStatus">Initializing...</p>
+                    <p id="threatMarkers">Threats: 0</p>
+                </div>
+                <div id="liveMap"></div>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <div class="control-section">
+                <h3><i class="fas fa-video"></i> Camera Controls</h3>
+                <button class="btn btn-primary" id="startBtn">
+                    <i class="fas fa-play"></i> Start Detection
+                </button>
+                <button class="btn btn-danger" id="stopBtn" style="display: none;">
+                    <i class="fas fa-stop"></i> Stop Detection
+                </button>
+                <button class="btn btn-secondary" id="snapshotBtn">
+                    <i class="fas fa-camera"></i> Capture Snapshot
+                </button>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-sliders-h"></i> Detection Settings</h3>
+
+                <div class="slider-container">
+                    <label>Confidence Threshold</label>
+                    <input type="range" id="thresholdSlider" min="0" max="100" value="60">
+                    <div class="slider-value" id="thresholdValue">60%</div>
+                </div>
+
+                <div class="slider-container">
+                    <label>Detection FPS</label>
+                    <input type="range" id="fpsSlider" min="1" max="10" value="3">
+                    <div class="slider-value" id="fpsValue">3 FPS</div>
+                </div>
+
+                <div class="slider-container">
+                    <label>NMS Threshold</label>
+                    <input type="range" id="nmsSlider" min="0" max="100" value="50">
+                    <div class="slider-value" id="nmsValue">50%</div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-star"></i> Unique Features</h3>
+                <div
+                    style="background: rgba(255, 136, 0, 0.1); border: 1px solid #ff8800; border-radius: 8px; padding: 12px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #ff8800; font-weight: bold;">
+                        <i class="fas fa-fire"></i> Threat Heatmap: ACTIVE
+                    </p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #ffaa00;">
+                        Collecting threat location data in real-time
+                    </p>
+                </div>
+                <button class="btn btn-secondary" onclick="toggleVoiceAlerts()">
+                    <i class="fas fa-volume-up"></i> <span id="voiceBtn">Enable Voice Alerts</span>
+                </button>
+                <button class="btn btn-secondary" onclick="toggleSoundDetection()">
+                    <i class="fas fa-microphone"></i> <span id="soundBtn">Enable Sound Detection</span>
+                </button>
+                <button class="btn btn-secondary" onclick="showWeather()">
+                    <i class="fas fa-cloud-sun"></i> Check Weather Threat
+                </button>
+                <button class="btn btn-secondary" onclick="showHeatmap()" id="heatmapBtn">
+                    <i class="fas fa-fire"></i> Show Threat Heatmap
+                </button>
+                <button class="btn btn-secondary" onclick="clearHeatmap()">
+                    <i class="fas fa-eraser"></i> Clear Heatmap
+                </button>
+                <button class="btn btn-secondary" onclick="showStatistics()">
+                    <i class="fas fa-chart-pie"></i> View Statistics
+                </button>
+                <div
+                    style="margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; font-size: 0.85rem;">
+                    <p><strong>Heatmap Points:</strong> <span id="heatmapCount">0</span></p>
+                    <p><strong>Last Updated:</strong> <span id="heatmapTime">Never</span></p>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-broadcast-tower"></i> SDR / RF Detection</h3>
+                <div id="sdrStatus" style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #888;">
+                        <i class="fas fa-circle-notch fa-spin"></i> Initializing SDR...
+                    </p>
+                </div>
+                <div id="rfDetections" style="background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 8px; margin-bottom: 15px; max-height: 200px; overflow-y: auto;">
+                    <p style="margin: 0; color: #888; font-size: 0.9rem;">No RF signals detected</p>
+                </div>
+                <div id="correlatedThreats"></div>
+                <button class="btn btn-secondary" onclick="refreshSDR()">
+                    <i class="fas fa-sync"></i> Refresh RF Data
+                </button>
+                <button class="btn btn-secondary" onclick="manualRFScan()">
+                    <i class="fas fa-search"></i> Manual RF Scan
+                </button>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-envelope"></i> Email Alerts</h3>
+                <div
+                    style="background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; border-radius: 8px; padding: 12px; margin-bottom: 15px;">
+                    <p style="margin: 0; color: #00ff88; font-weight: bold;">
+                        <i class="fas fa-check-circle"></i> Auto Email Alerts
+                    </p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #a0c4a0;">
+                        Each unique threat detected once, then looks for new threats
+                    </p>
+                </div>
+                <button class="btn btn-primary" onclick="openMobileSettings()"
+                    style="background: linear-gradient(45deg, #00ff88, #00aa44);">
+                    <i class="fas fa-envelope"></i> Set Email Address
+                </button>
+                <button class="btn btn-secondary" onclick="testMobileAlert()">
+                    <i class="fas fa-paper-plane"></i> Test Email Alert
+                </button>
+                <button class="btn btn-secondary" onclick="resetAlertedThreats()">
+                    <i class="fas fa-redo"></i> Reset Detected Threats
+                </button>
+                <div id="mobileStatus"
+                    style="margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; font-size: 0.85rem;">
+                    <p><strong>Status:</strong> <span id="alertStatus">Not Configured</span></p>
+                    <p><strong>Methods:</strong> <span id="alertMethods">None</span></p>
+                    <p><strong>Cooldown:</strong> <span id="alertCooldown">60 seconds</span></p>
+                    <p><strong>Alerted Threats:</strong> <span id="alertedCount">0</span></p>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-download"></i> Data Export</h3>
+                <button class="btn btn-secondary" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Detection Data
+                </button>
+                <button class="btn btn-secondary" onclick="clearThreatMarkers()">
+                    <i class="fas fa-eraser"></i> Clear Map Markers
+                </button>
+            </div>
+
+            <div class="control-section">
+                <h3><i class="fas fa-chart-bar"></i> Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value" id="detectionCount">0</div>
+                        <div class="stat-label">Total Detections</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="threatCount">0</div>
+                        <div class="stat-label">Threats</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="fpsDisplay">0</div>
+                        <div class="stat-label">Current FPS</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="confidenceDisplay">0%</div>
+                        <div class="stat-label">Avg Confidence</div>
+                    </div>
+                </div>
+
+                <div class="model-info" id="modelInfo">
+                    <p><strong>Active Model:</strong> <span id="activeModel">Loading...</span></p>
+                    <p><strong>Detection History:</strong> <span id="historySize">0</span> frames</p>
+                    <p><strong>Most Detected:</strong> <span id="mostDetected">N/A</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load custom scripts -->
+    <script src="config.js"></script>
+    <script src="js/video-stream.js"></script>
+    <script src="js/hybrid-detection.js"></script>
+    <script src="js/trained-model-detection.js"></script>
+    <script src="js/combined-detection.js"></script>
+    <script src="js/advanced-ml-model.js"></script>
+    <script src="js/iot-communication.js"></script>
+    <script src="js/mobile-notification.js"></script>
+    <script src="js/unique-features.js"></script>
+    <script src="js/sdr-integration.js"></script>
+
+    <script>
+        // Initialize systems
+        const videoManager = new VideoStreamManager();
+        const hybridDetector = new HybridDetectionSystem();
+        const trainedDetector = new TrainedModelDetection();
+        const combinedDetector = new CombinedDetectionSystem();
+        const mlModel = new AdvancedMLModel();
+        const iotManager = new IoTCommunicationManager();
+        const mobileNotifier = new MobileNotificationSystem();
+        const uniqueFeatures = new UniqueFeatures();
+        const sdrIntegration = new SDRIntegration();
+
+        const videoElement = document.getElementById('videoElement');
+        const canvas = document.getElementById('detectionCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let isDetecting = false;
+        let detectionInterval = null;
+        let liveMap = null;
+        let cameraMarker = null;
+        let threatMarkers = [];
+        let heatmapLayer = null;
+        let userLocation = CONFIG.map.defaultLocation;
+        let voiceEnabled = false;
+        let soundDetectionEnabled = false;
+        let activeDetector = 'combined'; // 'hybrid', 'trained', or 'combined'
+
+        let stats = {
+            totalDetections: 0,
+            totalThreats: 0,
+            confidenceSum: 0,
+            detectionCount: 0
+        };
+
+        // Switch detection model
+        function switchModel(model) {
+            if (model === 'combined') {
+                activeDetector = 'combined';
+                document.querySelectorAll('.model-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('combinedBtn').classList.add('active');
+                showNotification('🎯 ALL Objects Mode: Detects everyday objects + surveillance threats!', 'success');
+                updateModelInfo();
+            } else if (model === 'trained') {
+                activeDetector = 'trained';
+                document.querySelectorAll('.model-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('trainedBtn').classList.add('active');
+                showNotification('Switched to Trained 4-Class Model (92.96% mAP)', 'success');
+                updateModelInfo();
+            } else {
+                activeDetector = 'hybrid';
+                hybridDetector.setActiveModel(model);
+
+                // Update UI
+                document.querySelectorAll('.model-btn').forEach(btn => btn.classList.remove('active'));
+                if (model === 'coco') {
+                    document.getElementById('cocoBtn').classList.add('active');
+                } else if (model === 'yolo') {
+                    document.getElementById('yoloBtn').classList.add('active');
+                } else if (model === 'hybrid') {
+                    document.getElementById('hybridBtn').classList.add('active');
+                }
+
+                showNotification(`Switched to ${model.toUpperCase()} mode`, 'success');
+                updateModelInfo();
+            }
+        }
+
+        // Initialize on page load
+        async function initialize() {
+            showNotification('Initializing detection systems...', 'info');
+
+            // Try to initialize trained model first
+            const trainedReady = await trainedDetector.initialize();
+            
+            if (trainedReady) {
+                showNotification('✓ Trained 4-class model ready! (92.96% mAP)', 'success');
+            } else {
+                showNotification('⚠ Trained model not available. Run: python edge_system/ml_service.py', 'info');
+            }
+
+            // Initialize hybrid detection as fallback
+            const hybridReady = await hybridDetector.initialize();
+
+            if (hybridReady) {
+                showNotification('✓ Hybrid detection system ready!', 'success');
+
+                // Set unique threat timeout from config
+                if (CONFIG.detection.uniqueThreatTimeout) {
+                    hybridDetector.setAlertedThreatTimeout(CONFIG.detection.uniqueThreatTimeout);
+                }
+
+                // CRITICAL: Connect threat detection to email alerts
+                hybridDetector.onThreatDetected(async (threatData) => {
+                    console.log('🚨 Threat callback triggered:', threatData);
+                    
+                    // Send email alert if enabled
+                    if (mobileNotifier.isEnabled && mobileNotifier.notificationMethods.email) {
+                        console.log('📧 Sending auto email alert...');
+                        const snapshot = await mobileNotifier.captureSnapshot(videoElement);
+                        const threat = {
+                            class: threatData.type,
+                            score: threatData.confidence,
+                            severity: threatData.severity
+                        };
+                        await mobileNotifier.sendThreatAlert(threat, snapshot);
+                    } else {
+                        console.log('⚠️ Email alerts not enabled');
+                    }
+                });
+
+                updateModelInfo();
+            } else {
+                showNotification('Failed to load detection models', 'error');
+            }
+            
+            // Initialize combined detector
+            const combinedReady = await combinedDetector.initialize(hybridDetector, trainedDetector);
+            
+            if (combinedReady) {
+                showNotification('✓ ALL Objects Mode ready! Detects everything!', 'success');
+                
+                // CRITICAL: Connect combined detector threat callback to email alerts
+                combinedDetector.onThreatDetected(async (threatData) => {
+                    console.log('🚨 Combined detector threat callback triggered:', threatData);
+                    
+                    // Send email alert if enabled
+                    if (mobileNotifier.isEnabled && mobileNotifier.notificationMethods.email) {
+                        console.log('📧 Sending auto email alert from combined detector...');
+                        const snapshot = await mobileNotifier.captureSnapshot(videoElement);
+                        const threat = {
+                            class: threatData.type,
+                            score: threatData.confidence,
+                            severity: threatData.severity
+                        };
+                        await mobileNotifier.sendThreatAlert(threat, snapshot);
+                    } else {
+                        console.log('⚠️ Email alerts not enabled');
+                    }
+                });
+            }
+
+            // Initialize SDR integration
+            const sdrReady = await sdrIntegration.initialize();
+            if (sdrReady) {
+                showNotification('✓ SDR/RF detection system ready!', 'success');
+                updateSDRStatus();
+            } else {
+                showNotification('⚠️ SDR not available - visual detection only', 'info');
+                updateSDRStatus();
+            }
+
+            // Check if email is configured
+            let userEmail = localStorage.getItem('userEmail') || CONFIG.email.defaultRecipient;
+
+            // If no email configured, prompt user
+            if (!userEmail) {
+                showNotification('⚠️ Please configure your email address for alerts', 'info');
+                setTimeout(() => {
+                    openMobileSettings();
+                }, 1000);
+            } else {
+                // Auto-enable email alerts from config
+                if (CONFIG.email.autoSendAlerts) {
+                    mobileNotifier.initialize({
+                        email: userEmail,
+                        phone: '',
+                        enableEmail: true,
+                        enableSMS: false,
+                        enablePush: CONFIG.push.enabled,
+                        enableWebSocket: false
+                    });
+
+                    // Set cooldown from config
+                    mobileNotifier.setCooldownPeriod(CONFIG.email.cooldownPeriod);
+
+                    showNotification('✉️ Auto email alerts enabled: ' + userEmail, 'success');
+                    updateMobileStatus();
+                }
+            }
+
+            // Initialize map
+            initializeMap();
+
+            // Get user location
+            getUserLocation();
+
+            // Initialize unique features
+            uniqueFeatures.initializeVoiceAlerts();
+            uniqueFeatures.enableAutoResponse();
+
+            // Initialize IoT and Real-time communication
+            iotManager.initializeWebSocket(CONFIG?.server?.url || 'http://localhost:5000');
+            iotManager.simulateDeviceData(); // Demo mode for devices
+
+            // Fetch weather data
+            if (userLocation) {
+                uniqueFeatures.fetchWeatherData(userLocation.lat, userLocation.lng);
+            }
+        }
+
+        // Initialize live map
+        function initializeMap() {
+            try {
+                liveMap = L.map('liveMap').setView([userLocation.lat, userLocation.lng], 15);
+
+                // Dark theme tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors',
+                    maxZoom: 19
+                }).addTo(liveMap);
+
+                // Add camera marker
+                const cameraIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<div style="background: #00ff88; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #1a472a; box-shadow: 0 0 10px rgba(0,255,136,0.5);"><i class="fas fa-video" style="color: #000; font-size: 14px;"></i></div>',
+                    iconSize: [30, 30]
+                });
+
+                cameraMarker = L.marker([userLocation.lat, userLocation.lng], { icon: cameraIcon })
+                    .addTo(liveMap)
+                    .bindPopup(`
+                        <div style="color: #e8f5e8;">
+                            <h4 style="color: #00ff88; margin: 0 0 5px 0;">📹 Active Camera</h4>
+                            <p style="margin: 3px 0;"><strong>Status:</strong> <span style="color: #00ff88;">Online</span></p>
+                            <p style="margin: 3px 0;"><strong>Location:</strong> Current Position</p>
+                            <p style="margin: 3px 0;"><strong>Detection:</strong> Active</p>
+                        </div>
+                    `);
+
+                // Add coverage circle
+                L.circle([userLocation.lat, userLocation.lng], {
+                    color: '#00ff88',
+                    fillColor: '#00ff88',
+                    fillOpacity: 0.1,
+                    radius: 100
+                }).addTo(liveMap);
+
+                document.getElementById('mapStatus').textContent = 'Map Active';
+                console.log('Live map initialized');
+            } catch (error) {
+                console.error('Map initialization error:', error);
+                document.getElementById('mapStatus').textContent = 'Map Error';
+            }
+        }
+
+        // Get user's geolocation
+        function getUserLocation() {
+            if ('geolocation' in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        userLocation = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+
+                        if (liveMap && cameraMarker) {
+                            liveMap.setView([userLocation.lat, userLocation.lng], 15);
+                            cameraMarker.setLatLng([userLocation.lat, userLocation.lng]);
+
+                            // Update coverage circle
+                            L.circle([userLocation.lat, userLocation.lng], {
+                                color: '#00ff88',
+                                fillColor: '#00ff88',
+                                fillOpacity: 0.1,
+                                radius: 100
+                            }).addTo(liveMap);
+                        }
+
+                        console.log('User location updated:', userLocation);
+                        showNotification('Location detected', 'success');
+                    },
+                    (error) => {
+                        console.warn('Geolocation error:', error);
+                        showNotification('Using default location', 'info');
+                    }
+                );
+            }
+        }
+
+        // Add threat marker to map
+        function addThreatMarker(threat) {
+            if (!liveMap) return;
+
+            // Generate random offset for threat location (simulated)
+            const offset = 0.002; // ~200 meters
+            const threatLat = userLocation.lat + (Math.random() - 0.5) * offset;
+            const threatLng = userLocation.lng + (Math.random() - 0.5) * offset;
+
+            // Create threat icon
+            const threatIcon = L.divIcon({
+                className: 'threat-marker',
+                html: `<div style="background: #ff4444; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 0 15px rgba(255,68,68,0.8); animation: pulse 1s infinite;">
+                    <i class="fas fa-exclamation-triangle" style="color: #fff; font-size: 12px;"></i>
+                </div>`,
+                iconSize: [25, 25]
+            });
+
+            const marker = L.marker([threatLat, threatLng], { icon: threatIcon })
+                .addTo(liveMap)
+                .bindPopup(`
+                    <div style="color: #e8f5e8;">
+                        <h4 style="color: #ff4444; margin: 0 0 5px 0;">⚠️ THREAT DETECTED</h4>
+                        <p style="margin: 3px 0;"><strong>Type:</strong> ${threat.class.toUpperCase()}</p>
+                        <p style="margin: 3px 0;"><strong>Confidence:</strong> ${Math.round(threat.score * 100)}%</p>
+                        <p style="margin: 3px 0;"><strong>Severity:</strong> <span style="color: #ff4444;">${threat.severity}</span></p>
+                        <p style="margin: 3px 0;"><strong>Time:</strong> ${new Date().toLocaleTimeString()}</p>
+                    </div>
+                `);
+
+            marker.openPopup();
+            threatMarkers.push(marker);
+
+            // Update counter
+            document.getElementById('threatMarkers').textContent = `Threats: ${threatMarkers.length}`;
+
+            // Auto-remove old markers (keep last 10)
+            if (threatMarkers.length > 10) {
+                const oldMarker = threatMarkers.shift();
+                liveMap.removeLayer(oldMarker);
+            }
+
+            // Pan to threat
+            liveMap.panTo([threatLat, threatLng]);
+        }
+
+        // Clear all threat markers
+        function clearThreatMarkers() {
+            threatMarkers.forEach(marker => {
+                liveMap.removeLayer(marker);
+            });
+            threatMarkers = [];
+            document.getElementById('threatMarkers').textContent = 'Threats: 0';
+        }
+
+        // Start detection
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            try {
+                const loadingEl = document.getElementById('videoLoading');
+                loadingEl.innerHTML = '<i class="fas fa-circle-notch"></i><p>Requesting camera access...</p>';
+
+                showNotification('Requesting camera access...', 'info');
+
+                const stream = await videoManager.initializeStream('main-camera', videoElement, 'webcam');
+
+                if (stream) {
+                    loadingEl.innerHTML = '<i class="fas fa-circle-notch"></i><p>Loading video stream...</p>';
+
+                    // Wait for video to be ready
+                    await new Promise((resolve) => {
+                        videoElement.onloadedmetadata = () => {
+                            videoElement.play();
+                            resolve();
+                        };
+                    });
+
+                    // Small delay to ensure video is playing
+                    await new Promise(resolve => setTimeout(resolve, 500));
+
+                    // Hide loading indicator
+                    loadingEl.style.display = 'none';
+
+                    isDetecting = true;
+                    document.getElementById('startBtn').style.display = 'none';
+                    document.getElementById('stopBtn').style.display = 'block';
+
+                    startDetectionLoop();
+                    showNotification('Detection started - Camera active!', 'success');
+                } else {
+                    loadingEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>Camera access denied. Please check permissions.</p>';
+                    showNotification('Failed to access camera. Please check permissions.', 'error');
+                }
+            } catch (error) {
+                console.error('Camera error:', error);
+                document.getElementById('videoLoading').innerHTML =
+                    '<i class="fas fa-exclamation-triangle"></i><p>Error: ' + error.message + '</p>';
+                showNotification('Camera error: ' + error.message, 'error');
+            }
+        });
+
+        // Stop detection
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            stopDetection();
+            document.getElementById('videoLoading').style.display = 'flex';
+            document.getElementById('videoLoading').innerHTML = '<i class="fas fa-video-slash"></i><p>Detection stopped</p>';
+        });
+
+        function stopDetection() {
+            isDetecting = false;
+            if (detectionInterval) {
+                clearInterval(detectionInterval);
+                detectionInterval = null;
+            }
+            videoManager.stopAllStreams();
+
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('startBtn').style.display = 'block';
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            clearThreatMarkers();
+            showNotification('Detection stopped', 'info');
+        }
+
+        // Detection loop
+        function startDetectionLoop() {
+            const fps = parseInt(document.getElementById('fpsSlider').value);
+            const delay = 1000 / fps;
+
+            detectionInterval = setInterval(async () => {
+                if (!isDetecting) return;
+
+                let predictions = [];
+                
+                // Use appropriate detector
+                if (activeDetector === 'combined') {
+                    // Use combined detector for ALL objects
+                    predictions = await combinedDetector.detect(videoElement, canvas);
+                } else if (activeDetector === 'trained') {
+                    predictions = await trainedDetector.detect(videoElement, canvas);
+                    // Convert format to match hybrid detector
+                    predictions = predictions.map(d => ({
+                        class: d.class,
+                        score: d.confidence / 100,
+                        bbox: d.bbox,
+                        severity: trainedDetector.threatLevels[d.class] || 'LOW'
+                    }));
+                } else {
+                    predictions = await hybridDetector.detect(videoElement, canvas);
+                }
+
+                if (predictions && predictions.length > 0) {
+                    updateStats(predictions);
+                    checkThreats(predictions);
+                    
+                    // Correlate with RF detections
+                    await correlateWithRF(predictions);
+                }
+
+                updateFPS();
+            }, delay);
+        }
+
+        // Update statistics
+        function updateStats(predictions) {
+            stats.totalDetections += predictions.length;
+            stats.detectionCount++;
+
+            predictions.forEach(pred => {
+                stats.confidenceSum += pred.score;
+
+                if (['person', 'drone', 'airplane'].includes(pred.class)) {
+                    stats.totalThreats++;
+                }
+            });
+
+            document.getElementById('detectionCount').textContent = stats.totalDetections;
+            document.getElementById('threatCount').textContent = stats.totalThreats;
+
+            const avgConfidence = (stats.confidenceSum / stats.totalDetections * 100).toFixed(0);
+            document.getElementById('confidenceDisplay').textContent = avgConfidence + '%';
+        }
+
+        // Check for threats
+        async function checkThreats(predictions) {
+            const threats = predictions.filter(p =>
+                ['person', 'drone', 'airplane', 'bird', 'car', 'truck', 'motorcycle'].includes(p.class) && p.score > 0.7
+            );
+
+            if (threats.length > 0) {
+                const maxThreat = threats.reduce((max, t) => t.score > max.score ? t : max);
+                const severity = maxThreat.score > 0.85 ? 'HIGH' : 'MEDIUM';
+                maxThreat.severity = severity;
+
+                updateThreatLevel(severity);
+
+                // Add threat marker to map
+                addThreatMarker(maxThreat);
+
+                // Add to heatmap
+                const threatLat = userLocation.lat + (Math.random() - 0.5) * 0.002;
+                const threatLng = userLocation.lng + (Math.random() - 0.5) * 0.002;
+                uniqueFeatures.addToHeatmap(
+                    { lat: threatLat, lng: threatLng },
+                    severity
+                );
+
+                // Broadcast to IoT system
+                iotManager.broadcastAlert('threat_detected', maxThreat, severity.toLowerCase());
+
+                // Note: Email alerts are now handled by the threat detection callback
+                // No need to send here to avoid duplicates
+            } else {
+                updateThreatLevel('LOW');
+            }
+        }
+
+        // Update threat level display
+        function updateThreatLevel(severity) {
+            const threatLevel = document.getElementById('threatLevel');
+            threatLevel.className = 'threat-level threat-' + severity.toLowerCase();
+            threatLevel.innerHTML = `<i class="fas fa-shield-alt"></i> THREAT: ${severity}`;
+        }
+
+        // Update model info
+        function updateModelInfo() {
+            let modelName, info, stats;
+            
+            if (activeDetector === 'combined') {
+                const combStats = combinedDetector.getStatistics();
+                const combInfo = combinedDetector.getModelInfo();
+                modelName = `ALL Objects (Web + Trained)`;
+                document.getElementById('activeModel').textContent = modelName;
+                document.getElementById('historySize').textContent = `${combStats.totalModels} models active`;
+                document.getElementById('mostDetected').textContent = '80+ everyday + 4 surveillance classes';
+                
+                // Update alerted count for combined detector
+                if (document.getElementById('alertedCount')) {
+                    document.getElementById('alertedCount').textContent = combInfo.alertedThreatsCount || 0;
+                }
+            } else if (activeDetector === 'trained') {
+                const modelInfo = trainedDetector.getModelInfo();
+                if (modelInfo) {
+                    modelName = `Trained YOLOv8n (${modelInfo.accuracy.overall_map50}% mAP)`;
+                    document.getElementById('activeModel').textContent = modelName;
+                    document.getElementById('historySize').textContent = '4 classes';
+                    document.getElementById('mostDetected').textContent = 'Animal, Forest, Militant, UAV-Drone';
+                } else {
+                    modelName = 'Trained Model (Not Connected)';
+                    document.getElementById('activeModel').textContent = modelName;
+                }
+            } else {
+                info = hybridDetector.getModelInfo();
+                stats = hybridDetector.getStatistics();
+
+                if (info.activeModel === 'yolo') modelName = 'YOLOv8';
+                else if (info.activeModel === 'hybrid') modelName = 'Hybrid (COCO + YOLO)';
+                else modelName = 'COCO-SSD';
+
+                document.getElementById('activeModel').textContent = modelName;
+                document.getElementById('historySize').textContent = info.detectionHistorySize;
+
+                const mostCommon = Object.entries(stats.byType || {})
+                    .sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('mostDetected').textContent = mostCommon ? mostCommon[0] : 'N/A';
+            }
+        }
+
+        // Sliders
+        document.getElementById('thresholdSlider').addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('thresholdValue').textContent = value + '%';
+            hybridDetector.setThreshold(value / 100);
+        });
+
+        document.getElementById('fpsSlider').addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('fpsValue').textContent = value + ' FPS';
+
+            if (isDetecting) {
+                stopDetection();
+                setTimeout(() => {
+                    document.getElementById('startBtn').click();
+                }, 100);
+            }
+        });
+
+        document.getElementById('nmsSlider').addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('nmsValue').textContent = value + '%';
+            hybridDetector.setNMSThreshold(value / 100);
+        });
+
+        // Snapshot
+        document.getElementById('snapshotBtn').addEventListener('click', () => {
+            videoManager.captureSnapshot('main-camera', videoElement);
+            showNotification('Snapshot captured', 'success');
+        });
+
+        // Export data
+        function exportData() {
+            const stats = hybridDetector.getStatistics();
+            const data = {
+                timestamp: new Date().toISOString(),
+                statistics: stats,
+                detections: hybridDetector.detectedThreats
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `threat-detection-${Date.now()}.json`;
+            a.click();
+
+            showNotification('Detection data exported', 'success');
+        }
+
+        // FPS counter
+        let lastTime = Date.now();
+        let frameCount = 0;
+
+        function updateFPS() {
+            frameCount++;
+            const now = Date.now();
+            const elapsed = now - lastTime;
+
+            if (elapsed >= 1000) {
+                const fps = Math.round(frameCount / (elapsed / 1000));
+                document.getElementById('fpsDisplay').textContent = fps;
+                frameCount = 0;
+                lastTime = now;
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#00aa44' : type === 'error' ? '#ff4444' : '#4488ff'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Update model info periodically
+        setInterval(() => {
+            if (isDetecting) {
+                updateModelInfo();
+                updateMobileStatus(); // Update alerted count
+                updateHeatmapInfo(); // Update heatmap info
+            }
+        }, 5000);
+
+        // Update heatmap info
+        function updateHeatmapInfo() {
+            const heatmapData = uniqueFeatures.getHeatmapData();
+            document.getElementById('heatmapCount').textContent = heatmapData.length;
+
+            if (heatmapData.length > 0) {
+                const lastPoint = heatmapData[heatmapData.length - 1];
+                const timeAgo = Math.round((Date.now() - lastPoint.timestamp) / 1000);
+                document.getElementById('heatmapTime').textContent = timeAgo < 60
+                    ? `${timeAgo}s ago`
+                    : `${Math.round(timeAgo / 60)}m ago`;
+            } else {
+                document.getElementById('heatmapTime').textContent = 'Never';
+            }
+        }
+
+        // Mobile notification functions
+        function openMobileSettings() {
+            const currentEmail = localStorage.getItem('userEmail') || mobileNotifier.userContacts.email || '';
+
+            const email = prompt('Enter your email address for threat alerts:', currentEmail);
+
+            if (email) {
+                // Validate email format
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNotification('Invalid email format. Please try again.', 'error');
+                    return;
+                }
+
+                // Save to localStorage
+                localStorage.setItem('userEmail', email);
+
+                mobileNotifier.initialize({
+                    email: email,
+                    phone: '',
+                    enableEmail: true,
+                    enableSMS: false,
+                    enablePush: true,
+                    enableWebSocket: false
+                });
+
+                updateMobileStatus();
+                showNotification('✉️ Email alerts configured: ' + email, 'success');
+            }
+        }
+
+        function testMobileAlert() {
+            if (!mobileNotifier.isEnabled) {
+                showNotification('Please configure email alerts first', 'error');
+                openMobileSettings();
+                return;
+            }
+
+            showNotification('Sending test email alert...', 'info');
+            mobileNotifier.testNotification();
+        }
+
+        function resetAlertedThreats() {
+            hybridDetector.clearAlertedThreats();
+            combinedDetector.clearAlertedThreats();
+            showNotification('All detected threats cleared! Ready to detect again.', 'success');
+            updateModelInfo();
+        }
+
+        function updateMobileStatus() {
+            const status = mobileNotifier.getStatus();
+            const userEmail = localStorage.getItem('userEmail');
+
+            document.getElementById('alertStatus').textContent = status.enabled ? 'Active ✓' : 'Not Configured';
+            document.getElementById('alertStatus').style.color = status.enabled ? '#00ff88' : '#ff4444';
+
+            const methods = [];
+            if (status.methods.email) methods.push('Email');
+            if (status.methods.push) methods.push('Push Notifications');
+
+            document.getElementById('alertMethods').textContent = methods.length > 0 ? methods.join(', ') : 'None';
+
+            // Show email address
+            if (userEmail) {
+                document.getElementById('alertMethods').textContent += ' (' + userEmail + ')';
+            }
+
+            // Show alerted threats count
+            const info = hybridDetector.getModelInfo();
+            document.getElementById('alertedCount').textContent = info.alertedThreatsCount || 0;
+        }
+
+        // Unique Features Functions
+        function toggleVoiceAlerts() {
+            voiceEnabled = !voiceEnabled;
+            document.getElementById('voiceBtn').textContent = voiceEnabled ? 'Disable Voice Alerts' : 'Enable Voice Alerts';
+
+            if (voiceEnabled) {
+                uniqueFeatures.speakAlert('Voice alerts enabled', 'normal');
+                showNotification('Voice alerts enabled', 'success');
+            } else {
+                showNotification('Voice alerts disabled', 'info');
+            }
+        }
+
+        async function toggleSoundDetection() {
+            if (!soundDetectionEnabled) {
+                const success = await uniqueFeatures.initializeSoundDetection();
+                if (success) {
+                    soundDetectionEnabled = true;
+                    document.getElementById('soundBtn').textContent = 'Disable Sound Detection';
+                    showNotification('Sound detection enabled', 'success');
+                } else {
+                    showNotification('Failed to enable sound detection', 'error');
+                }
+            } else {
+                soundDetectionEnabled = false;
+                document.getElementById('soundBtn').textContent = 'Enable Sound Detection';
+                showNotification('Sound detection disabled', 'info');
+            }
+        }
+
+        async function showWeather() {
+            const weather = await uniqueFeatures.fetchWeatherData(userLocation.lat, userLocation.lng);
+            if (weather) {
+                const threat = uniqueFeatures.assessWeatherThreat();
+                const message = `Weather: ${weather.temperature}°C, Wind: ${weather.windSpeed} km/h\nThreat Assessment: ${threat}`;
+                alert(message);
+                showNotification('Weather data updated', 'info');
+            } else {
+                showNotification('Failed to fetch weather data', 'error');
+            }
+        }
+
+        function showHeatmap() {
+            const heatmapData = uniqueFeatures.getHeatmapData();
+
+            if (heatmapData.length === 0) {
+                showNotification('No heatmap data available yet. Start detection to collect data.', 'info');
+                return;
+            }
+
+            // Remove existing heatmap layers
+            if (window.heatmapCircles) {
+                window.heatmapCircles.forEach(circle => liveMap.removeLayer(circle));
+            }
+            window.heatmapCircles = [];
+
+            // Create circles for heatmap visualization
+            heatmapData.forEach(point => {
+                // Color based on intensity
+                let color, label;
+                if (point.intensity > 0.8) {
+                    color = '#ff0000'; // Critical - Red
+                    label = 'CRITICAL';
+                } else if (point.intensity > 0.6) {
+                    color = '#ff4444'; // High - Orange-Red
+                    label = 'HIGH';
+                } else if (point.intensity > 0.4) {
+                    color = '#ff8800'; // Medium - Orange
+                    label = 'MEDIUM';
+                } else {
+                    color = '#ffaa00'; // Low - Yellow
+                    label = 'LOW';
+                }
+
+                const circle = L.circle([point.lat, point.lng], {
+                    color: color,
+                    fillColor: color,
+                    fillOpacity: point.intensity * 0.6,
+                    radius: 30 + (point.intensity * 50), // Size based on intensity
+                    weight: 2
+                }).addTo(liveMap);
+
+                // Add popup with info
+                const timeAgo = Math.round((Date.now() - point.timestamp) / 60000); // minutes ago
+                circle.bindPopup(`
+                    <div style="color: #1a472a;">
+                        <h4 style="color: ${color}; margin: 0 0 5px 0;">🔥 Threat Zone</h4>
+                        <p style="margin: 3px 0;"><strong>Intensity:</strong> ${label}</p>
+                        <p style="margin: 3px 0;"><strong>Time:</strong> ${timeAgo} min ago</p>
+                        <p style="margin: 3px 0;"><strong>Level:</strong> ${(point.intensity * 100).toFixed(0)}%</p>
+                    </div>
+                `);
+
+                window.heatmapCircles.push(circle);
+            });
+
+            // Pan to show heatmap
+            if (heatmapData.length > 0) {
+                const bounds = L.latLngBounds(heatmapData.map(p => [p.lat, p.lng]));
+                liveMap.fitBounds(bounds, { padding: [50, 50] });
+            }
+
+            showNotification(`🔥 Heatmap displayed: ${heatmapData.length} threat zones`, 'success');
+        }
+
+        function clearHeatmap() {
+            if (window.heatmapCircles) {
+                window.heatmapCircles.forEach(circle => liveMap.removeLayer(circle));
+                window.heatmapCircles = [];
+            }
+            showNotification('Heatmap cleared', 'info');
+        }
+
+        function showStatistics() {
+            const stats = uniqueFeatures.getStatistics();
+            const message = `
+System Statistics:
+━━━━━━━━━━━━━━━━━━━━━━
+📊 Heatmap Points: ${stats.heatmapPoints}
+🎯 Tracked Threats: ${stats.trackedThreats}
+👤 Whitelisted Faces: ${stats.whitelistedFaces}
+🎥 Recorded Clips: ${stats.recordedClips}
+🚨 Perimeter Breaches: ${stats.perimeterBreaches}
+🤖 AI Accuracy: ${stats.aiAccuracy}
+            `;
+            alert(message);
+        }
+
+        // SDR Functions
+        async function updateSDRStatus() {
+            const stats = sdrIntegration.getStatistics();
+            const statusDiv = document.getElementById('sdrStatus');
+            
+            if (!stats.enabled) {
+                statusDiv.innerHTML = `
+                    <p style="margin: 0; color: #888;">
+                        <i class="fas fa-times-circle"></i> SDR Not Available (Visual Only)
+                    </p>
+                `;
+                return;
+            }
+
+            const threatLevel = stats.threatLevel;
+            const color = sdrIntegration.getThreatColor(threatLevel);
+            
+            statusDiv.innerHTML = `
+                <p style="margin: 0 0 5px 0; color: ${color}; font-weight: bold;">
+                    <i class="fas fa-broadcast-tower"></i> SDR Active - Threat: ${threatLevel}
+                </p>
+                <p style="margin: 0; font-size: 0.85rem; color: #a0c4a0;">
+                    Total Detections: ${stats.totalDetections} | 
+                    Drone: ${stats.droneSignals} | 
+                    Comm: ${stats.commSignals}
+                </p>
+            `;
+
+            // Update RF detections display
+            const detectionsDiv = document.getElementById('rfDetections');
+            const summaryHTML = sdrIntegration.createDetectionSummaryHTML();
+            detectionsDiv.innerHTML = summaryHTML;
+
+            // Update correlated threats
+            const correlatedDiv = document.getElementById('correlatedThreats');
+            const correlatedHTML = sdrIntegration.createCorrelatedThreatsHTML();
+            correlatedDiv.innerHTML = correlatedHTML;
+        }
+
+        async function refreshSDR() {
+            showNotification('Refreshing RF data...', 'info');
+            await sdrIntegration.fetchDetections();
+            updateSDRStatus();
+            showNotification('RF data refreshed', 'success');
+        }
+
+        async function manualRFScan() {
+            showNotification('Starting manual RF scan...', 'info');
+            // Use 433 MHz - within RTL-SDR range
+            const detections = await sdrIntegration.manualScan(400e6, 470e6);
+            showNotification(`Scan complete: ${detections.length} signals found`, 'success');
+            await refreshSDR();
+        }
+
+        // Update SDR status periodically
+        setInterval(() => {
+            if (sdrIntegration.enabled) {
+                updateSDRStatus();
+            }
+        }, 5000);
+
+        // Correlate threats when detection happens
+        async function correlateWithRF(predictions) {
+            if (!sdrIntegration.enabled || predictions.length === 0) {
+                return;
+            }
+
+            const visualDetections = predictions.map(p => ({
+                class: p.class,
+                confidence: p.score,
+                bbox: p.bbox
+            }));
+
+            const correlated = await sdrIntegration.correlateThreats(visualDetections);
+            
+            if (correlated.length > 0) {
+                console.log('🚨 CORRELATED THREATS:', correlated);
+                
+                // Show alert for correlated threats
+                correlated.forEach(threat => {
+                    showNotification(`⚠️ ${threat.threat_type} - ${threat.confidence} confidence!`, 'error');
+                    
+                    // Send email for critical correlated threats
+                    if (mobileNotifier.isEnabled && threat.confidence === 'CRITICAL') {
+                        mobileNotifier.captureSnapshot(videoElement).then(snapshot => {
+                            mobileNotifier.sendThreatAlert({
+                                class: threat.threat_type,
+                                score: 0.95,
+                                severity: 'CRITICAL'
+                            }, snapshot);
+                        });
+                    }
+                });
+            }
+        }
+
+        // Initialize
+        initialize();
+        updateMobileStatus();
+    </script>
+</body>
+
+</html>

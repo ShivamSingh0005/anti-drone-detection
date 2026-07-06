@@ -1,0 +1,192 @@
+═══════════════════════════════════════════════════════════════
+  ✅ RTL-SDR HARDWARE DETECTED!
+═══════════════════════════════════════════════════════════════
+
+Great news! You have RTL-SDR hardware connected.
+Your system can now detect REAL RF signals!
+
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK START (2 Steps)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Setup (First Time Only)
+--------------------------------
+Double-click: SETUP_RTL_SDR.bat
+
+This installs dependencies and tests your hardware.
+Takes 1-2 minutes.
+
+STEP 2: Start System
+---------------------
+Double-click: START_WITH_SDR.bat
+
+This starts the complete system with real RF detection.
+Website opens automatically.
+
+═══════════════════════════════════════════════════════════════
+  🎯 WHAT YOU GET
+═══════════════════════════════════════════════════════════════
+
+With RTL-SDR hardware, your system can detect:
+
+🚁 DRONES
+   - Control signals (2.4 GHz)
+   - Video transmission (5.8 GHz)
+   - Combined with visual detection = CRITICAL alert
+
+📻 RADIOS & WALKIE-TALKIES
+   - UHF signals (400-470 MHz)
+   - Combined with person detection = HIGH alert
+
+📱 CELLULAR DEVICES
+   - Mobile phone signals (850-1900 MHz)
+   - Communication detection
+
+📶 WIFI DEVICES
+   - 2.4 GHz WiFi
+   - 5 GHz WiFi
+   - Network monitoring
+
+═══════════════════════════════════════════════════════════════
+  💡 KEY FEATURES
+═══════════════════════════════════════════════════════════════
+
+✓ REAL RF DETECTION
+  Uses your RTL-SDR hardware to detect actual signals
+  in your environment
+
+✓ THREAT CORRELATION
+  Combines visual + RF detection for higher confidence
+  Example: Drone seen + RF detected = CRITICAL threat
+
+✓ AUTOMATIC ALERTS
+  Critical correlated threats trigger email alerts
+  automatically
+
+✓ REAL-TIME MONITORING
+  RF signals update every 2-3 seconds
+  Live display in web interface
+
+═══════════════════════════════════════════════════════════════
+  📋 FILES YOU NEED
+═══════════════════════════════════════════════════════════════
+
+SETUP & START:
+--------------
+SETUP_RTL_SDR.bat ← Run this first (one time)
+START_WITH_SDR.bat ← Run this every time
+
+TESTING:
+--------
+TEST_RTL_SDR.bat ← Test hardware anytime
+
+DOCUMENTATION:
+--------------
+START_HERE_WITH_RTL_SDR.txt ← Complete guide
+RTL_SDR_HARDWARE_SETUP.txt ← Hardware help
+SDR_INTEGRATION_GUIDE.txt ← Full documentation
+
+═══════════════════════════════════════════════════════════════
+  ⚡ SUPER QUICK START
+═══════════════════════════════════════════════════════════════
+
+1. SETUP_RTL_SDR.bat
+   ↓
+2. START_WITH_SDR.bat
+   ↓
+3. Website opens
+   ↓
+4. Look for "SDR Active - Hardware Mode"
+   ↓
+5. Start detection
+   ↓
+6. See real RF signals! 🎉
+
+═══════════════════════════════════════════════════════════════
+  🔍 VERIFY IT'S WORKING
+═══════════════════════════════════════════════════════════════
+
+After starting, check these:
+
+1. SDR STATUS
+   Should show: "SDR Active - Hardware Mode"
+   NOT: "Simulator Mode"
+
+2. RF DETECTIONS
+   Should show real signals from your environment:
+   - WiFi from your router
+   - Cellular from phones
+   - Other RF devices nearby
+
+3. SIGNAL STRENGTH
+   Should show actual power levels in dBm
+   Example: -45.2 dB
+
+4. CONSOLE OUTPUT
+   SDR Service console should show:
+   "✓ RTL-SDR device initialized"
+   NOT: "SDR Simulator initialized"
+
+═══════════════════════════════════════════════════════════════
+  🎓 TESTING WITH REAL DEVICES
+═══════════════════════════════════════════════════════════════
+
+TEST 1: WiFi Router
+-------------------
+Turn on WiFi router → Should detect 2.4 GHz signal
+
+TEST 2: Mobile Phone
+--------------------
+Make phone call → Should detect cellular signal
+
+TEST 3: Walkie-Talkie
+---------------------
+Press talk button → Should detect UHF signal
+
+TEST 4: Drone (if available)
+-----------------------------
+Turn on controller → Should detect 2.4 GHz control
+
+═══════════════════════════════════════════════════════════════
+  ⚠️ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: Setup fails
+SOLUTION: See RTL_SDR_HARDWARE_SETUP.txt
+
+PROBLEM: Shows "Simulator Mode"
+SOLUTION: 
+  1. Run TEST_RTL_SDR.bat
+  2. Check USB connection
+  3. Install drivers (Zadig on Windows)
+
+PROBLEM: No RF detections
+SOLUTION:
+  1. Click "Refresh RF Data"
+  2. Check antenna connection
+  3. Move RTL-SDR to different location
+
+═══════════════════════════════════════════════════════════════
+  ✅ YOU'RE READY!
+═══════════════════════════════════════════════════════════════
+
+Your RTL-SDR hardware is connected and ready to use!
+
+Next steps:
+1. Run SETUP_RTL_SDR.bat (first time)
+2. Run START_WITH_SDR.bat (every time)
+3. Enjoy real RF detection!
+
+Your surveillance system now has:
+✓ Visual detection (camera)
+✓ RF detection (RTL-SDR hardware) ⭐
+✓ Threat correlation (visual + RF) ⭐
+✓ Email alerts
+✓ Real-time monitoring
+
+═══════════════════════════════════════════════════════════════
+
+For complete guide, read:
+→ START_HERE_WITH_RTL_SDR.txt
+
+═══════════════════════════════════════════════════════════════

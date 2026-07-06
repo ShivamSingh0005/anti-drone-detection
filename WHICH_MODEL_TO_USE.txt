@@ -1,0 +1,196 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║           🎯 WHICH MODEL SHOULD YOU USE? 🎯                  ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+You have 4 MODEL BUTTONS in the website. Here's what each does:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔵 COCO-SSD Button
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE THIS FOR: Everyday objects
+
+DETECTS:
+  ✓ Person, bottle, cup, phone, laptop
+  ✓ Bag, backpack, handbag, suitcase
+  ✓ Chair, table, couch, bed
+  ✓ Car, truck, bus, motorcycle
+  ✓ Book, keyboard, mouse, remote
+  ✓ And 60+ more everyday objects!
+
+ACCURACY: ~70-80%
+SPEED: Fast
+SETUP: None needed (runs in browser)
+
+👉 USE THIS TO SEE BOTTLES, BAGS, PHONES, ETC!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ YOLOv8 Button
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE THIS FOR: Enhanced everyday object detection
+
+DETECTS: Same 80+ objects as COCO-SSD
+         But with better accuracy
+
+ACCURACY: ~75-85%
+SPEED: Fast
+SETUP: None needed (runs in browser)
+
+👉 ALSO GOOD FOR BOTTLES, BAGS, PHONES, ETC!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔀 Hybrid Mode Button
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE THIS FOR: Best of both worlds
+
+DETECTS: All 80+ everyday objects
+         Combines COCO-SSD + YOLOv8
+
+ACCURACY: ~80-85%
+SPEED: Medium
+SETUP: None needed (runs in browser)
+
+👉 RECOMMENDED FOR EVERYDAY OBJECTS!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⭐ Trained Model Button (92.96% mAP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE THIS FOR: Specialized surveillance only
+
+DETECTS ONLY 4 CLASSES:
+  ✓ Animal (wildlife, pets)
+  ✓ Forest (vegetation, trees)
+  ✓ Militant (armed personnel)
+  ✓ UAV-Drone (drones, UAVs)
+
+ACCURACY: 92.96% mAP (Very High!)
+SPEED: Very Fast
+SETUP: Requires Python ML service
+
+❌ DOES NOT DETECT: Bottles, bags, phones, laptops, etc.
+❌ ONLY FOR: Surveillance scenarios
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 QUICK DECISION GUIDE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Want to detect bottles, bags, phones, laptops?
+→ Use: COCO-SSD, YOLOv8, or Hybrid Mode ✓
+
+Want to detect animals, forest, militants, drones?
+→ Use: Trained Model ✓
+
+Want to detect BOTH?
+→ Use: Hybrid Mode for everyday objects
+   Then switch to Trained Model for surveillance
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 STEP-BY-STEP FOR DETECTING BOTTLES/BAGS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open website: http://localhost:8080
+
+2. Click "Hybrid Mode" button (or COCO-SSD)
+   ❌ DO NOT click "Trained Model" for everyday objects!
+
+3. Click "Start Detection"
+
+4. Allow camera access
+
+5. Point camera at:
+   - Bottle → Will detect as "bottle"
+   - Bag → Will detect as "backpack" or "handbag"
+   - Phone → Will detect as "cell phone"
+   - Laptop → Will detect as "laptop"
+   - Person → Will detect as "person"
+
+6. Lower confidence threshold if not detecting:
+   - Use slider to set 40-60%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+"Not detecting bottles/bags"
+→ Make sure you clicked COCO-SSD or Hybrid Mode
+→ NOT the Trained Model button!
+→ Lower confidence threshold to 40-50%
+
+"Only detecting 4 classes"
+→ You're using Trained Model
+→ Switch to COCO-SSD or Hybrid Mode
+
+"Want both everyday objects AND surveillance"
+→ Use Hybrid Mode as default
+→ Switch to Trained Model when needed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 RECOMMENDATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For general use: Use "Hybrid Mode" button
+  - Detects all everyday objects
+  - Good accuracy
+  - Works in browser
+
+For surveillance: Use "Trained Model" button
+  - High accuracy (92.96%)
+  - Specialized detection
+  - Requires ML service
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 COMPLETE LIST OF OBJECTS DETECTED BY WEB MODELS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+People & Animals:
+  person, bird, cat, dog, horse, sheep, cow, elephant, bear,
+  zebra, giraffe
+
+Vehicles:
+  bicycle, car, motorcycle, airplane, bus, train, truck, boat
+
+Accessories:
+  backpack, umbrella, handbag, tie, suitcase
+
+Sports:
+  frisbee, skis, snowboard, sports ball, kite, baseball bat,
+  baseball glove, skateboard, surfboard, tennis racket
+
+Kitchen:
+  bottle, wine glass, cup, fork, knife, spoon, bowl
+
+Food:
+  banana, apple, sandwich, orange, broccoli, carrot, hot dog,
+  pizza, donut, cake
+
+Furniture:
+  chair, couch, potted plant, bed, dining table, toilet
+
+Electronics:
+  tv, laptop, mouse, remote, keyboard, cell phone
+
+Appliances:
+  microwave, oven, toaster, sink, refrigerator
+
+Other:
+  book, clock, vase, scissors, teddy bear, hair drier,
+  toothbrush, traffic light, fire hydrant, stop sign,
+  parking meter, bench
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Remember: Use COCO-SSD/Hybrid for everyday objects! 🎯

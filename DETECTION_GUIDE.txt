@@ -1,0 +1,137 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              📸 WHAT EACH MODEL DETECTS 📸                   ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────┐
+│                                                               │
+│  🔵 COCO-SSD / ⚡ YOLOv8 / 🔀 HYBRID MODE                    │
+│                                                               │
+│  ✅ Detects 80+ Everyday Objects:                            │
+│                                                               │
+│     🍾 bottle          📱 cell phone      💼 handbag         │
+│     🎒 backpack        💻 laptop          ⌨️ keyboard        │
+│     🖱️ mouse           📚 book            ⏰ clock           │
+│     🪑 chair           🛋️ couch           🛏️ bed            │
+│     🍽️ dining table    🚗 car             🏍️ motorcycle     │
+│     🚌 bus             🚚 truck           ✈️ airplane        │
+│     👤 person          🐕 dog             🐈 cat             │
+│     🍎 apple           🍌 banana          🍕 pizza           │
+│     ☕ cup             🍷 wine glass      🍴 fork            │
+│     📺 tv              ⏱️ microwave       🧸 teddy bear     │
+│                                                               │
+│  And 50+ more objects!                                        │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────┐
+│                                                               │
+│  ⭐ TRAINED MODEL (92.96% mAP)                               │
+│                                                               │
+│  ✅ Detects ONLY 4 Specialized Classes:                      │
+│                                                               │
+│     🦌 Animal          (Wildlife, pets)                      │
+│     🌲 Forest          (Vegetation, trees)                   │
+│     🔫 Militant        (Armed personnel) ⚠️                  │
+│     🚁 UAV-Drone       (Drones, UAVs) ⚠️                     │
+│                                                               │
+│  ❌ Does NOT detect:                                         │
+│     bottles, bags, phones, laptops, chairs, etc.             │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 QUICK REFERENCE:
+
+Want to detect THIS?          →  Use THIS model:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🍾 Bottle                     →  COCO-SSD / Hybrid ✓
+🎒 Backpack / Bag             →  COCO-SSD / Hybrid ✓
+📱 Phone                      →  COCO-SSD / Hybrid ✓
+💻 Laptop                     →  COCO-SSD / Hybrid ✓
+⌨️ Keyboard                   →  COCO-SSD / Hybrid ✓
+🖱️ Mouse                      →  COCO-SSD / Hybrid ✓
+📚 Book                       →  COCO-SSD / Hybrid ✓
+🪑 Chair                      →  COCO-SSD / Hybrid ✓
+☕ Cup                        →  COCO-SSD / Hybrid ✓
+👤 Person                     →  COCO-SSD / Hybrid ✓
+🚗 Car                        →  COCO-SSD / Hybrid ✓
+
+🦌 Animal (wildlife)          →  Trained Model ✓
+🌲 Forest / Trees             →  Trained Model ✓
+🔫 Militant / Armed person    →  Trained Model ✓
+🚁 Drone / UAV                →  Trained Model ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 STEP-BY-STEP TO DETECT BOTTLES:
+
+1. Open: http://localhost:8080
+
+2. Click: "COCO-SSD" or "Hybrid Mode" button
+   (The blue or rainbow button)
+
+3. Click: "Start Detection"
+
+4. Point camera at a bottle
+
+5. You should see: Green box with "bottle 85%" label
+
+6. If not detecting:
+   - Lower confidence slider to 40-50%
+   - Ensure good lighting
+   - Hold bottle clearly in view
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 STEP-BY-STEP TO DETECT DRONES:
+
+1. Open: http://localhost:8080
+
+2. Click: "Trained Model (92.96% mAP)" button
+   (The orange/red button with star)
+
+3. Click: "Start Detection"
+
+4. Point camera at drone/UAV
+
+5. You should see: Red box with "UAV-Drone 95%" label
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 PRO TIP:
+
+Keep "Hybrid Mode" as your default for everyday use.
+It detects all common objects with good accuracy.
+
+Switch to "Trained Model" only when you need:
+- High-accuracy surveillance
+- Specific detection of militants or drones
+- Wildlife/forest monitoring
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 SETTINGS TO ADJUST:
+
+Confidence Threshold:
+  - 60-70% = Strict (fewer false positives)
+  - 40-50% = Relaxed (more detections)
+  - 30-40% = Very relaxed (may have false positives)
+
+Detection FPS:
+  - 1-2 FPS = Slow but accurate
+  - 3-5 FPS = Balanced (recommended)
+  - 6-10 FPS = Fast but may miss objects
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Remember: Different models for different purposes! 🎯
+
+Everyday objects → COCO-SSD/Hybrid
+Surveillance → Trained Model

@@ -1,0 +1,240 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║           ✅ THREAT DETECTION + EMAIL ALERTS - INTEGRATED! ✅              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 WHAT WAS INTEGRATED
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE:
+   ❌ Visual detection and RF detection worked separately
+   ❌ Email alerts only worked for hybrid detector
+   ❌ Combined detector didn't trigger email alerts
+   ❌ No correlation between visual and RF threats
+
+AFTER:
+   ✅ Visual detection + RF detection fully integrated
+   ✅ Email alerts work for ALL detection modes
+   ✅ Combined detector triggers email alerts automatically
+   ✅ Visual + RF threat correlation with critical alerts
+   ✅ Smart duplicate prevention across all systems
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 TECHNICAL CHANGES MADE
+═══════════════════════════════════════════════════════════════════════════════
+
+FILE: edge_system/frontend/js/combined-detection.js
+   ✅ Added threat callback system
+   ✅ Added alertedThreats tracking (prevents duplicates)
+   ✅ Added checkForThreats() method
+   ✅ Added onThreatDetected() callback registration
+   ✅ Added clearAlertedThreats() method
+   ✅ Added getModelInfo() for alerted count
+   ✅ Integrated with email notification system
+
+FILE: edge_system/frontend/index.html
+   ✅ Connected combined detector to email alerts
+   ✅ Added threat callback for combined detector
+   ✅ Updated resetAlertedThreats() for combined detector
+   ✅ Updated updateModelInfo() to show alerted count
+   ✅ Integrated RF correlation with email alerts
+   ✅ Added critical alerts for correlated threats
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 SYSTEM FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+1. VISUAL DETECTION
+   Camera → Video Stream
+   ↓
+   Combined Detector (Web Models + Trained Model)
+   ↓
+   Threat Analysis (Person, Drone, Car, etc.)
+   ↓
+   Threat Callback Triggered
+   ↓
+   Email Alert Sent (with snapshot)
+
+2. RF DETECTION
+   RTL-SDR Hardware → RF Signals
+   ↓
+   SDR Service (Port 5002)
+   ↓
+   Frequency Analysis (Walkie-talkie, Cellular, Drone Control)
+   ↓
+   RF Threat Assessment
+   ↓
+   Display in UI (No email alone)
+
+3. THREAT CORRELATION
+   Visual Detection + RF Detection
+   ↓
+   Correlation Analysis
+   ↓
+   Correlated Threat Found (e.g., Drone + RF Control)
+   ↓
+   CRITICAL Alert Triggered
+   ↓
+   Immediate Email Sent
+
+═══════════════════════════════════════════════════════════════════════════════
+🎮 USER EXPERIENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: Person Detected
+   1. Camera sees person
+   2. Combined detector: "Person detected (85% confidence)"
+   3. Threat callback triggered
+   4. Email sent: "⚠️ MEDIUM THREAT: PERSON Detected"
+   5. Threat added to alerted list
+   6. Same person won't trigger email again for 60 seconds
+
+SCENARIO 2: Drone with RF Signal (CRITICAL)
+   1. Camera sees drone
+   2. SDR detects 2.4 GHz control signal
+   3. Correlation: Visual + RF = CRITICAL
+   4. Email sent: "🚨 CRITICAL THREAT: UAV-DRONE Detected"
+   5. Email includes both visual and RF evidence
+
+SCENARIO 3: Multiple Threats
+   1. Camera sees person, car, and bottle
+   2. Combined detector identifies all 3
+   3. Person and car are threats → 2 emails sent
+   4. Bottle is not a threat → No email
+   5. Each threat tracked separately
+
+═══════════════════════════════════════════════════════════════════════════════
+✨ KEY FEATURES
+═══════════════════════════════════════════════════════════════════════════════
+
+1. SMART DUPLICATE PREVENTION
+   - Each threat tracked by class + location
+   - Same threat alerted once per 60 seconds
+   - Different threats always alerted
+   - Reset button clears all tracked threats
+
+2. MULTI-MODEL DETECTION
+   - Web models: 80+ everyday objects
+   - Trained model: 4 surveillance classes
+   - Combined: All objects at once
+   - Smart IoU-based duplicate removal
+
+3. RF INTEGRATION
+   - Real-time RF signal scanning
+   - Visual + RF correlation
+   - Enhanced threat confidence
+   - Critical alerts for correlated threats
+
+4. AUTO EMAIL ALERTS
+   - Automatic for all detection modes
+   - Includes snapshot images
+   - Severity-based subject lines
+   - HTML formatted with threat details
+
+═══════════════════════════════════════════════════════════════════════════════
+📧 EMAIL ALERT DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+SUBJECT LINE FORMAT:
+   [Emoji] [Severity] THREAT: [Object Type] Detected
+
+EXAMPLES:
+   ⚠️ MEDIUM THREAT: PERSON Detected
+   🚨 CRITICAL THREAT: UAV-DRONE Detected
+   ⚡ HIGH THREAT: MILITANT Detected
+   ℹ️ LOW THREAT: ANIMAL Detected
+
+EMAIL CONTENT:
+   - Threat type and confidence
+   - Severity level with color coding
+   - Timestamp and location
+   - Snapshot image with detection boxes
+   - Evidence list (Visual, RF, etc.)
+   - Action required message
+
+═══════════════════════════════════════════════════════════════════════════════
+🔒 THREAT TRACKING
+═══════════════════════════════════════════════════════════════════════════════
+
+TRACKED THREATS:
+   - Stored in Set() for fast lookup
+   - Key format: "class_x_y" (e.g., "person_120_340")
+   - Automatically removed after 60 seconds
+   - Prevents duplicate alerts
+
+ALERTED COUNT:
+   - Displayed in Email Alerts section
+   - Shows number of unique threats currently tracked
+   - Resets when "Reset Detected Threats" clicked
+   - Updates in real-time
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 DETECTION MODES COMPARISON
+═══════════════════════════════════════════════════════════════════════════════
+
+ALL Objects Mode (RECOMMENDED):
+   ✅ 80+ everyday objects
+   ✅ 4 surveillance classes
+   ✅ Email alerts enabled
+   ✅ RF correlation enabled
+   ✅ Best coverage
+
+Trained Model Only:
+   ✅ 4 surveillance classes
+   ✅ Email alerts enabled
+   ✅ RF correlation enabled
+   ❌ No everyday objects
+
+Web Models (COCO/YOLO/Hybrid):
+   ✅ 80+ everyday objects
+   ✅ Email alerts enabled
+   ✅ RF correlation enabled
+   ❌ No surveillance classes
+
+═══════════════════════════════════════════════════════════════════════════════
+📈 PERFORMANCE
+═══════════════════════════════════════════════════════════════════════════════
+
+DETECTION SPEED:
+   - Adjustable FPS: 1-10 FPS
+   - Default: 3 FPS
+   - Higher FPS = More detections per second
+
+ACCURACY:
+   - Trained model: 92.96% mAP@0.5
+   - Web models: ~70-80% accuracy
+   - Combined: Best of both worlds
+
+EMAIL DELIVERY:
+   - Instant email sending
+   - Gmail SMTP: ~1-2 seconds
+   - Includes base64 image: ~500KB per email
+
+RF SCANNING:
+   - Continuous scanning: Every 1-2 seconds
+   - Manual scan: 400-470 MHz in ~5 seconds
+   - Update interval: 3 seconds
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 INTEGRATION COMPLETE!
+═══════════════════════════════════════════════════════════════════════════════
+
+Your surveillance system now has:
+   ✅ Visual threat detection (80+ objects + 4 surveillance classes)
+   ✅ RF signal detection (RTL-SDR hardware)
+   ✅ Threat correlation (Visual + RF)
+   ✅ Auto email alerts (All detection modes)
+   ✅ Smart duplicate prevention
+   ✅ Real-time monitoring
+   ✅ Live map with threat markers
+   ✅ Threat heatmap visualization
+
+READY TO USE:
+   1. Start: START_WITH_SDR.bat
+   2. Configure: Set email address
+   3. Detect: Click "Start Detection"
+   4. Monitor: Check email for alerts!
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,284 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              🚁 DRONE DETECTION TRAINING GUIDE 🚁                          ║
+║                     YOLOv11n Custom Model Training                         ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 WHAT YOU HAVE
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ train_drone_detection.py - Complete YOLOv11n training pipeline
+✅ Optimized hyperparameters for drone/UAV detection
+✅ Support for edge deployment (Raspberry Pi, Jetson Nano)
+✅ Resume training capability
+✅ Validation and metrics
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 REQUIREMENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Install Ultralytics
+   pip install ultralytics
+
+STEP 2: Install Dependencies
+   pip install torch torchvision
+   pip install opencv-python
+   pip install PyYAML
+
+═══════════════════════════════════════════════════════════════════════════════
+📁 DATASET PREPARATION
+═══════════════════════════════════════════════════════════════════════════════
+
+YOUR DATASET STRUCTURE:
+   dataset/
+   ├── data.yaml          # Dataset configuration
+   ├── train/
+   │   ├── images/        # Training images
+   │   └── labels/        # Training labels (.txt)
+   ├── val/
+   │   ├── images/        # Validation images
+   │   └── labels/        # Validation labels (.txt)
+   └── test/              # Optional
+       ├── images/
+       └── labels/
+
+YOLO LABEL FORMAT (.txt):
+   <class_id> <x_center> <y_center> <width> <height>
+   
+   Example (drone.txt):
+   0 0.5 0.3 0.2 0.15
+   
+   Where:
+   - class_id: 0 (for single-class drone detection)
+   - x_center, y_center: center of bounding box (normalized 0-1)
+   - width, height: size of bounding box (normalized 0-1)
+
+DATA.YAML EXAMPLE:
+   path: /path/to/dataset
+   train: train/images
+   val: val/images
+   test: test/images  # optional
+   
+   nc: 1  # number of classes
+   names:
+     0: UAV-Drone
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 START TRAINING
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Basic Training (150 epochs, defaults)
+   python train_drone_detection.py --data dataset/data.yaml
+
+OPTION 2: Quick Test (10 epochs)
+   python train_drone_detection.py --data dataset/data.yaml --epochs 10
+
+OPTION 3: Custom Configuration
+   python train_drone_detection.py \
+       --data dataset/data.yaml \
+       --model yolo11n.pt \
+       --epochs 200 \
+       --imgsz 640 \
+       --batch -1 \
+       --device 0 \
+       --name drone_custom_v1
+
+OPTION 4: Resume Training
+   python train_drone_detection.py \
+       --resume runs/detect/drone_v1/weights/last.pt
+
+OPTION 5: With Validation
+   python train_drone_detection.py \
+       --data dataset/data.yaml \
+       --epochs 150 \
+       --validate
+
+═══════════════════════════════════════════════════════════════════════════════
+⚙️ TRAINING PARAMETERS
+═══════════════════════════════════════════════════════════════════════════════
+
+--data          Path to data.yaml (REQUIRED)
+--model         YOLO variant: yolo11n.pt (nano), yolo11s.pt (small), etc.
+--epochs        Number of training epochs (default: 150)
+--imgsz         Image size (default: 640)
+--batch         Batch size (-1 = auto, default)
+--workers       Number of dataloader workers (default: 8)
+--device        GPU device (0, 0,1,2,3) or cpu (default: auto)
+--project       Save directory (default: runs/detect)
+--name          Experiment name (default: drone_v1)
+--resume        Path to last.pt to resume training
+--freeze        Freeze first N backbone layers (default: 0)
+--no-cache      Disable dataset caching (for large datasets)
+--validate      Run validation after training
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 OPTIMIZED HYPERPARAMETERS (PRE-CONFIGURED)
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTIMIZER:
+✓ AdamW optimizer (better than SGD for small datasets)
+✓ Learning rate: 0.001 → 0.00001 (cosine schedule)
+✓ Warmup epochs: 3
+
+AUGMENTATION (Critical for drone detection):
+✓ Mosaic augmentation: 1.0 (essential for small objects)
+✓ Scale: ±50% (detect drones at various distances)
+✓ Rotation: ±10° (drones from any angle)
+✓ Copy-paste: 0.1 (handle partial occlusion)
+✓ Random erasing: 0.4 (robustness)
+✓ RandAugment: Enabled
+
+LOSS WEIGHTS:
+✓ Box loss: 7.5 (emphasize accurate localization)
+✓ Class loss: 0.5 (single class = lower weight)
+✓ DFL: 1.5 (distribution focal loss)
+
+TRAINING:
+✓ Mixed precision (FP16) for speed
+✓ Multi-scale training (varies input size ±50%)
+✓ Early stopping patience: 50 epochs
+✓ Save checkpoint every 10 epochs
+
+═══════════════════════════════════════════════════════════════════════════════
+📈 TRAINING OUTPUT
+═══════════════════════════════════════════════════════════════════════════════
+
+DIRECTORY STRUCTURE:
+   runs/detect/drone_v1/
+   ├── weights/
+   │   ├── best.pt        # Best model weights
+   │   └── last.pt        # Latest checkpoint
+   ├── training_meta.json # Training configuration
+   ├── results.csv        # Training metrics
+   ├── results.png        # Training curves
+   └── confusion_matrix.png
+
+METRICS:
+✓ mAP@0.5 - Mean Average Precision at IoU 0.5
+✓ mAP@0.5:0.95 - Mean Average Precision at IoU 0.5-0.95
+✓ Precision - True positives / (True positives + False positives)
+✓ Recall - True positives / (True positives + False negatives)
+✓ F1-score - Harmonic mean of precision and recall
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 EXPECTED PERFORMANCE
+═══════════════════════════════════════════════════════════════════════════════
+
+GOOD TRAINING:
+✓ mAP@0.5 > 85% (on validation set)
+✓ Precision > 80%
+✓ Recall > 75%
+✓ Training loss decreasing smoothly
+✓ Validation loss not increasing (no overfitting)
+
+SIGNS OF GOOD CONVERGENCE:
+✓ Both training and validation losses decrease
+✓ mAP increases over epochs
+✓ Model checkpoints saved regularly
+✓ No "inf" or "nan" values in losses
+
+═══════════════════════════════════════════════════════════════════════════════
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+ISSUE: "No module named 'ultralytics'"
+   → pip install ultralytics
+
+ISSUE: "CUDA out of memory"
+   → Reduce batch size: --batch 16 or --batch 8
+   → Or use --batch -1 for auto-batch
+
+ISSUE: "data.yaml not found"
+   → Check path: --data /full/path/to/data.yaml
+   → Ensure data.yaml exists and is valid
+
+ISSUE: Training loss not decreasing
+   → Check dataset labels (correct format?)
+   → Increase epochs: --epochs 200
+   → Try lower learning rate (edit DRONE_HYPERPARAMS)
+
+ISSUE: Overfitting (val loss > train loss)
+   → Increase augmentation
+   → Add more training data
+   → Enable early stopping (already configured)
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 TIPS FOR BEST RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Use at least 1000+ images for training
+✓ Ensure diverse dataset (different altitudes, backgrounds, lighting)
+✓ Balance classes if multi-class
+✓ Use GPU for faster training (10-100x speedup)
+✓ Monitor training curves (results.png)
+✓ Use validation set to prevent overfitting
+✓ Start with yolo11n.pt for fast testing
+✓ Use yolo11s.pt or yolo11m.pt for better accuracy
+
+═══════════════════════════════════════════════════════════════════════════════
+🔄 INTEGRATING TRAINED MODEL
+═══════════════════════════════════════════════════════════════════════════════
+
+AFTER TRAINING:
+1. Best weights saved to: runs/detect/drone_v1/weights/best.pt
+2. Copy to your project: cp best.pt models/custom_drone.pt
+3. Update ml_service.py to use new model
+4. Restart ML service
+5. Test detection on website
+
+UPDATE ML SERVICE:
+   Edit: edge_system/ml_service.py
+   
+   Change:
+   model = YOLO('yolov8n_4class_best.pt')
+   
+   To:
+   model = YOLO('runs/detect/drone_v1/weights/best.pt')
+
+═══════════════════════════════════════════════════════════════════════════════
+📝 EXAMPLE TRAINING SESSION
+═══════════════════════════════════════════════════════════════════════════════
+
+$ python train_drone_detection.py --data dataset/data.yaml --epochs 150
+
+🚀 Training on device: 0
+   Model    : yolo11n.pt
+   Data     : dataset/data.yaml
+   Epochs   : 150
+   Img size : 640
+
+Epoch   GPU_mem   box_loss   cls_loss   dfl_loss   mAP@0.5   mAP@0.5:0.95
+1/150     1.5G      1.234      0.567      1.123     0.312        0.156
+10/150    1.5G      0.856      0.423      0.891     0.512        0.267
+50/150    1.5G      0.623      0.312      0.734     0.723        0.456
+100/150   1.5G      0.534      0.267      0.645     0.812        0.523
+150/150   1.5G      0.489      0.234      0.598     0.867        0.567
+
+═══════════════════════════════════════════════════════════════════════════════
+TRAINING COMPLETE
+═══════════════════════════════════════════════════════════════════════════════
+  Time elapsed : 2.35 h
+  Best weights : runs/detect/drone_v1/weights/best.pt
+  mAP@0.5      : 0.8670
+  mAP@0.5:0.95 : 0.5670
+  Precision    : 0.8234
+  Recall       : 0.7823
+═══════════════════════════════════════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 READY TO TRAIN!
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Prepare your dataset (images + labels)
+2. Create data.yaml configuration
+3. Install ultralytics: pip install ultralytics
+4. Run: python train_drone_detection.py --data dataset/data.yaml
+5. Monitor training progress
+6. Use best.pt weights in your surveillance system
+
+For questions or issues, check the Ultralytics documentation:
+https://docs.ultralytics.com
+
+═══════════════════════════════════════════════════════════════════════════════

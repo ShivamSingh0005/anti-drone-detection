@@ -1,0 +1,310 @@
+═══════════════════════════════════════════════════════════════
+  RTL-SDR HARDWARE SETUP GUIDE
+═══════════════════════════════════════════════════════════════
+
+Great! You have RTL-SDR hardware connected. Let's set it up!
+
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK SETUP (3 Steps)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Install Dependencies
+-----------------------------
+Double-click: SETUP_RTL_SDR.bat
+
+This will:
+✓ Install pyrtlsdr library
+✓ Install numpy for signal processing
+✓ Test your RTL-SDR hardware
+✓ Verify everything works
+
+STEP 2: Verify Hardware
+------------------------
+The setup script will automatically test your RTL-SDR.
+
+You should see:
+✓ pyrtlsdr library is installed
+✓ RTL-SDR device found and connected!
+✓ Successfully read samples
+✅ RTL-SDR HARDWARE TEST PASSED!
+
+STEP 3: Start System
+---------------------
+Run: START_WITH_SDR.bat
+
+The system will automatically detect your RTL-SDR and use it!
+
+═══════════════════════════════════════════════════════════════
+  🔧 MANUAL SETUP (If needed)
+═══════════════════════════════════════════════════════════════
+
+If automatic setup doesn't work:
+
+1. INSTALL PYTHON LIBRARY
+   Open command prompt:
+   pip install pyrtlsdr numpy
+
+2. INSTALL DRIVERS (Windows only)
+   a. Download Zadig: https://zadig.akeo.ie/
+   b. Plug in RTL-SDR
+   c. Run Zadig
+   d. Select "RTL2838UHIDIR" or "Bulk-In, Interface (Interface 0)"
+   e. Select "WinUSB" driver
+   f. Click "Install Driver" or "Replace Driver"
+   g. Wait for installation to complete
+
+3. TEST HARDWARE
+   python test_rtlsdr.py
+
+4. START SYSTEM
+   START_WITH_SDR.bat
+
+═══════════════════════════════════════════════════════════════
+  🔍 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: "pyrtlsdr not found"
+SOLUTION:
+  pip install pyrtlsdr
+
+PROBLEM: "Failed to connect to RTL-SDR device"
+SOLUTION:
+  1. Check USB connection
+  2. Install drivers with Zadig (Windows)
+  3. Try different USB port
+  4. Close other SDR software (GQRX, SDR#, etc.)
+  5. Unplug and replug RTL-SDR
+
+PROBLEM: "Device in use"
+SOLUTION:
+  Close other programs using RTL-SDR:
+  - GQRX
+  - SDR#
+  - CubicSDR
+  - Other surveillance scripts
+
+PROBLEM: Drivers won't install (Windows)
+SOLUTION:
+  1. Run Zadig as Administrator
+  2. Options → List All Devices
+  3. Find RTL-SDR device
+  4. Install WinUSB driver
+  5. Restart computer
+
+PROBLEM: "Access denied" (Linux)
+SOLUTION:
+  sudo usermod -a -G plugdev $USER
+  (Logout and login again)
+
+═══════════════════════════════════════════════════════════════
+  ✅ VERIFY IT'S WORKING
+═══════════════════════════════════════════════════════════════
+
+After setup, verify RTL-SDR is working:
+
+1. Run test script:
+   python test_rtlsdr.py
+
+2. Should see:
+   ✓ RTL-SDR device found and connected!
+   ✓ Successfully read samples
+   Average Power: -XX.XX dB
+   Max Power: -XX.XX dB
+
+3. If you see this, hardware is working!
+
+═══════════════════════════════════════════════════════════════
+  🎯 USING THE SYSTEM
+═══════════════════════════════════════════════════════════════
+
+Once hardware is set up:
+
+1. START SYSTEM
+   Run: START_WITH_SDR.bat
+   
+2. CHECK SDR STATUS
+   Open: http://localhost:8080
+   Look for: "SDR Active - Hardware Mode"
+   
+3. WATCH FOR REAL SIGNALS
+   - Drone control: 2.4 GHz
+   - WiFi: 2.4 GHz
+   - Walkie-talkies: 400-470 MHz
+   
+4. TEST WITH YOUR DEVICES
+   - Turn on WiFi router → Should detect 2.4 GHz
+   - Use walkie-talkie → Should detect UHF signal
+   - Fly drone → Should detect control signal
+
+═══════════════════════════════════════════════════════════════
+  📊 WHAT YOU'LL SEE
+═══════════════════════════════════════════════════════════════
+
+In the web interface:
+
+SDR STATUS BOX:
+--------------
+"SDR Active - Hardware Mode - Threat: LOW"
+Total Detections: 5 | Drone: 0 | Comm: 2
+
+RF DETECTIONS BOX:
+------------------
+📶 WiFi: 3 signal(s)
+   Max Power: -45.2 dB
+
+📻 Radio: 2 signal(s)
+   Max Power: -52.1 dB
+
+CORRELATED THREATS:
+-------------------
+(Appears when visual + RF match)
+⚠️ UAV-Drone
+Confidence: CRITICAL
+Evidence: Visual detection, RF signature detected
+
+═══════════════════════════════════════════════════════════════
+  🎓 UNDERSTANDING RF SIGNALS
+═══════════════════════════════════════════════════════════════
+
+SIGNAL STRENGTH (dBm):
+---------------------
+-30 dBm = Very strong (close by)
+-50 dBm = Strong
+-70 dBm = Weak
+-90 dBm = Very weak (far away)
+
+FREQUENCY BANDS:
+----------------
+2.4 GHz = Drones, WiFi
+5.8 GHz = FPV video (if your RTL-SDR supports it)
+400-470 MHz = Walkie-talkies, radios
+850-1900 MHz = Cellular
+
+DETECTION RANGE:
+----------------
+Depends on:
+- Antenna quality
+- Signal strength
+- Environment (buildings, interference)
+- Frequency
+
+Typical range: 50-500 meters
+
+═══════════════════════════════════════════════════════════════
+  🔧 ADVANCED CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+ADJUST SENSITIVITY:
+-------------------
+Edit: edge_system/sdr_service.py
+Line 25: self.threshold_db = -60
+
+More sensitive (more detections):
+  self.threshold_db = -70
+
+Less sensitive (fewer detections):
+  self.threshold_db = -50
+
+CHANGE SCAN SPEED:
+------------------
+Edit: edge_system/sdr_service.py
+Line 80: time.sleep(2)
+
+Faster scanning (more CPU):
+  time.sleep(1)
+
+Slower scanning (less CPU):
+  time.sleep(5)
+
+ADD CUSTOM FREQUENCIES:
+-----------------------
+Edit: edge_system/sdr_service.py
+Add to freq_bands dictionary:
+  'custom': (start_freq, end_freq)
+
+Example - GPS:
+  'gps': (1.57e9, 1.58e9)
+
+═══════════════════════════════════════════════════════════════
+  📱 TESTING WITH REAL DEVICES
+═══════════════════════════════════════════════════════════════
+
+TEST 1: WiFi Router
+-------------------
+1. Start system
+2. Turn on WiFi router
+3. Should detect 2.4 GHz signal
+4. Check "RF Detections" section
+
+TEST 2: Mobile Phone
+--------------------
+1. Start system
+2. Make phone call
+3. Should detect cellular signal
+4. Check for 850-1900 MHz
+
+TEST 3: Walkie-Talkie
+---------------------
+1. Start system
+2. Press talk button on radio
+3. Should detect UHF signal (400-470 MHz)
+4. Check "RF Detections" section
+
+TEST 4: Drone (if available)
+-----------------------------
+1. Start system
+2. Turn on drone controller
+3. Should detect 2.4 GHz control signal
+4. If drone has camera, may detect 5.8 GHz video
+
+═══════════════════════════════════════════════════════════════
+  ⚠️ IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════
+
+1. RTL-SDR LIMITATIONS
+   - Frequency range: 24-1766 MHz (most models)
+   - Cannot detect 5.8 GHz without upconverter
+   - Receive only (cannot transmit)
+
+2. LEGAL COMPLIANCE
+   - Receiving signals is legal
+   - Transmitting requires license
+   - Don't intercept private communications
+   - Follow local regulations
+
+3. INTERFERENCE
+   - USB 3.0 ports can cause interference
+   - Try USB 2.0 port if issues
+   - Keep away from computers/monitors
+   - Use shielded USB cable
+
+4. ANTENNA
+   - Use appropriate antenna for frequency
+   - Longer antenna = better low frequency
+   - Shorter antenna = better high frequency
+   - Directional antenna = better range
+
+═══════════════════════════════════════════════════════════════
+  ✅ READY TO GO!
+═══════════════════════════════════════════════════════════════
+
+Your RTL-SDR hardware is ready!
+
+Quick Start:
+1. Run: SETUP_RTL_SDR.bat (one time)
+2. Run: START_WITH_SDR.bat (every time)
+3. Open: http://localhost:8080
+4. Start detection
+5. Watch for real RF signals!
+
+The system will automatically use your RTL-SDR hardware and
+show real RF detections from your environment!
+
+═══════════════════════════════════════════════════════════════
+
+Need help?
+- Test hardware: python test_rtlsdr.py
+- Full guide: SDR_INTEGRATION_GUIDE.txt
+- Quick start: SDR_QUICK_START.txt
+
+═══════════════════════════════════════════════════════════════

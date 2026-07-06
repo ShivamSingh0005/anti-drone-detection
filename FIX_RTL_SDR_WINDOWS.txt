@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════════════
+  FIX RTL-SDR ON WINDOWS
+═══════════════════════════════════════════════════════════════
+
+You have Zadig installed, but need the librtlsdr.dll file.
+
+═══════════════════════════════════════════════════════════════
+  QUICK FIX (Download Pre-built DLL)
+═══════════════════════════════════════════════════════════════
+
+OPTION 1: Download RTL-SDR Release
+-----------------------------------
+1. Go to: https://github.com/rtlsdrblog/rtl-sdr-blog/releases
+2. Download: rtl-sdr-blog-release.zip
+3. Extract the ZIP file
+4. Find these files in x64 folder:
+   - rtlsdr.dll
+   - libusb-1.0.dll
+5. Copy both DLL files to:
+   C:\Windows\System32\
+
+6. Restart SDR service
+
+OPTION 2: Use RTL-SDR.com Drivers
+----------------------------------
+1. Go to: https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/
+2. Download: RTL-SDR USB Driver Package
+3. Run the installer
+4. This installs all required DLLs
+5. Restart SDR service
+
+OPTION 3: Manual Zadig + DLL
+-----------------------------
+1. Open Zadig (you have this)
+2. Plug in RTL-SDR
+3. Options → List All Devices
+4. Select RTL-SDR device (RTL2838UHIDIR)
+5. Select WinUSB driver
+6. Click "Replace Driver" or "Install Driver"
+7. Download DLLs from Option 1
+8. Copy to System32
+9. Restart computer
+
+═══════════════════════════════════════════════════════════════
+  AFTER INSTALLING DLL
+═══════════════════════════════════════════════════════════════
+
+1. Test RTL-SDR:
+   python test_rtlsdr.py
+
+2. Should see:
+   ✓ RTL-SDR device found and connected!
+
+3. Restart SDR service:
+   - Stop current service
+   - Run: START_WITH_SDR.bat
+
+4. Check website:
+   Should show "Hardware Mode" instead of "Simulator Mode"
+
+═══════════════════════════════════════════════════════════════
+  FOR NOW: SIMULATOR MODE WORKS!
+═══════════════════════════════════════════════════════════════
+
+Your system is currently running in SIMULATOR MODE which:
+✓ Generates demo RF signals
+✓ Shows how the system works
+✓ Demonstrates threat correlation
+✓ Everything else works perfectly!
+
+The simulator is great for:
+- Testing the system
+- Learning how it works
+- Demonstrating features
+- Development
+
+Website is ready at: http://localhost:8080
+
+═══════════════════════════════════════════════════════════════
+  QUICK LINKS
+═══════════════════════════════════════════════════════════════
+
+RTL-SDR Drivers:
+https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/
+
+RTL-SDR Blog Release:
+https://github.com/rtlsdrblog/rtl-sdr-blog/releases
+
+Zadig:
+https://zadig.akeo.ie/
+
+═══════════════════════════════════════════════════════════════

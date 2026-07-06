@@ -1,0 +1,294 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                    📋 WHAT TO EXPECT - USER GUIDE 📋                       ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 WHEN YOU START THE SYSTEM
+═══════════════════════════════════════════════════════════════════════════════
+
+YOU WILL SEE:
+   ✓ 5 terminal windows open (one for each service)
+   ✓ Browser opens automatically at http://localhost:8080
+   ✓ Website loads with green/dark theme
+   ✓ "ALL Objects Mode" button is highlighted (default)
+   ✓ "Start Detection" button is ready to click
+
+TERMINAL WINDOWS:
+   1. Frontend Server - Shows "Server running at http://localhost:8080"
+   2. ML Service - Shows "Model loaded successfully" and "92.96% mAP"
+   3. Backend API - Shows "Server listening on port 5000"
+   4. Email Server - Shows "Server running on port 3000"
+   5. SDR Service - Shows "Hardware Mode" and "RTL-SDR device initialized"
+
+═══════════════════════════════════════════════════════════════════════════════
+📧 WHEN YOU CONFIGURE EMAIL
+═══════════════════════════════════════════════════════════════════════════════
+
+STEPS:
+   1. Click "Set Email Address" button
+   2. Popup appears asking for email
+   3. Enter: reeddhijitdeb@gmail.com
+   4. Click OK
+
+YOU WILL SEE:
+   ✓ Green notification: "✉️ Email alerts configured: reeddhijitdeb@gmail.com"
+   ✓ Email Status changes to "Active ✓" (green)
+   ✓ Methods shows: "Email (reeddhijitdeb@gmail.com)"
+   ✓ System is ready to send alerts!
+
+═══════════════════════════════════════════════════════════════════════════════
+🎥 WHEN YOU START DETECTION
+═══════════════════════════════════════════════════════════════════════════════
+
+STEPS:
+   1. Click "Start Detection" button
+   2. Browser asks for camera permission
+   3. Click "Allow"
+
+YOU WILL SEE:
+   ✓ Camera feed appears in video container
+   ✓ Loading indicator disappears
+   ✓ "Stop Detection" button appears
+   ✓ Detection starts immediately
+   ✓ Objects appear with colored boxes:
+     - 🌐 Green boxes = Everyday objects (bottles, phones, etc.)
+     - ⭐ Orange/Red boxes = Surveillance threats (person, drone, etc.)
+
+STATISTICS UPDATE:
+   ✓ Total Detections: Increases as objects detected
+   ✓ Threats: Increases for high-confidence threats
+   ✓ Current FPS: Shows detection speed (e.g., "3")
+   ✓ Avg Confidence: Shows detection accuracy (e.g., "75%")
+
+═══════════════════════════════════════════════════════════════════════════════
+🚨 WHEN A THREAT IS DETECTED
+═══════════════════════════════════════════════════════════════════════════════
+
+VISUAL DETECTION:
+   1. Camera sees person/car/drone/etc.
+   2. Colored box appears around object
+   3. Label shows: "🌐 person 85%" or "⭐ UAV-Drone 92%"
+   4. Threat Level changes: "THREAT: MEDIUM" (orange)
+
+EMAIL ALERT:
+   1. System checks if threat already alerted
+   2. If new threat → Email sent automatically
+   3. Browser notification: "Email alert sent to reeddhijitdeb@gmail.com"
+   4. Threat added to alerted list
+   5. Alerted Threats count increases
+
+MAP UPDATE:
+   1. Red marker appears on map
+   2. Marker shows threat details
+   3. Map pans to threat location
+   4. Threat Markers count increases
+
+CONSOLE LOGS (F12):
+   🚨 Combined detector: Threat detected - person MEDIUM
+   📧 Sending auto email alert from combined detector...
+   ✅ Email sent successfully: <message-id>
+
+═══════════════════════════════════════════════════════════════════════════════
+📧 WHAT THE EMAIL LOOKS LIKE
+═══════════════════════════════════════════════════════════════════════════════
+
+SUBJECT:
+   ⚠️ MEDIUM THREAT: PERSON Detected
+
+EMAIL BODY:
+   ┌─────────────────────────────────────────┐
+   │  ⚠️                                      │
+   │  MEDIUM THREAT ALERT                    │
+   │  PERSON DETECTED                        │
+   └─────────────────────────────────────────┘
+   
+   Time: 4/24/2026, 3:45:30 PM
+   Threat Type: person
+   Confidence: 85%
+   Threat Level: MEDIUM (orange)
+   Location: Camera Feed
+   
+   [Snapshot Image with Detection Boxes]
+   
+   ⚠️ IMMEDIATE ACTION REQUIRED
+   Please review this threat detection immediately
+   and take appropriate action.
+
+═══════════════════════════════════════════════════════════════════════════════
+📡 WHEN RF SIGNALS ARE DETECTED
+═══════════════════════════════════════════════════════════════════════════════
+
+SDR STATUS SECTION:
+   Before: "Initializing SDR..."
+   After: "SDR Active - Threat: LOW" (green)
+   
+   Shows:
+   - Total Detections: 5
+   - Drone: 0
+   - Comm: 2
+
+RF DETECTIONS SECTION:
+   Shows detected signals:
+   
+   📻 Radio: 2 signal(s)
+   Max Power: -55.3 dB
+   
+   📱 Cellular: 1 signal(s)
+   Max Power: -62.1 dB
+
+WHEN CORRELATED:
+   If drone detected visually AND RF control signal detected:
+   
+   ⚠️ CORRELATED THREATS
+   UAV-Drone
+   Confidence: CRITICAL
+   Evidence: Visual detection, RF signature detected
+   
+   → CRITICAL email sent immediately!
+
+═══════════════════════════════════════════════════════════════════════════════
+🔄 WHEN YOU RESET DETECTED THREATS
+═══════════════════════════════════════════════════════════════════════════════
+
+STEPS:
+   1. Click "Reset Detected Threats" button
+
+YOU WILL SEE:
+   ✓ Green notification: "All detected threats cleared! Ready to detect again."
+   ✓ Alerted Threats count resets to 0
+   ✓ System will re-alert for previously detected threats
+
+USE CASE:
+   - You want to test email alerts again
+   - Same threat keeps appearing and you want new alerts
+   - You cleared the area and want fresh detection
+
+═══════════════════════════════════════════════════════════════════════════════
+🧪 WHEN YOU TEST EMAIL ALERT
+═══════════════════════════════════════════════════════════════════════════════
+
+STEPS:
+   1. Click "Test Email Alert" button
+
+YOU WILL SEE:
+   ✓ Blue notification: "Sending test email alert..."
+   ✓ Console logs: "🧪 Starting test notification..."
+   ✓ Green notification: "✅ Test email sent successfully!"
+
+EMAIL RECEIVED:
+   Subject: ℹ️ LOW THREAT: TEST-OBJECT Detected
+   Body: Test alert with "TEST ALERT" image
+   
+   This confirms email system is working!
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 TYPICAL DETECTION SESSION
+═══════════════════════════════════════════════════════════════════════════════
+
+TIME: 0:00 - Start Detection
+   - Camera activates
+   - Detection begins
+   - Statistics at 0
+
+TIME: 0:05 - First Detections
+   - Bottle detected (🌐 bottle 78%)
+   - No email (not a threat)
+   - Total Detections: 1
+
+TIME: 0:10 - Person Detected
+   - Person detected (🌐 person 85%)
+   - Email sent: "⚠️ MEDIUM THREAT: PERSON Detected"
+   - Alerted Threats: 1
+   - Red marker on map
+
+TIME: 0:15 - Same Person Still Visible
+   - Person still detected
+   - No new email (already alerted)
+   - Alerted Threats: Still 1
+
+TIME: 0:20 - Car Detected
+   - Car detected (🌐 car 82%)
+   - Email sent: "⚠️ MEDIUM THREAT: CAR Detected"
+   - Alerted Threats: 2
+   - New red marker on map
+
+TIME: 1:10 - Person Detected Again (After 60s)
+   - Person detected again
+   - Email sent: "⚠️ MEDIUM THREAT: PERSON Detected"
+   - Alerted Threats: 3 (person counted again)
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 WHAT OBJECTS TRIGGER EMAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+HIGH PRIORITY (Always Alert):
+   ✅ person
+   ✅ car
+   ✅ truck
+   ✅ bus
+   ✅ motorcycle
+   ✅ airplane
+   ✅ bird
+   ✅ Animal (trained model)
+   ✅ Militant (trained model)
+   ✅ UAV-Drone (trained model)
+
+MEDIUM PRIORITY (Alert if high confidence):
+   ⚠️ backpack
+   ⚠️ handbag
+   ⚠️ suitcase
+   ⚠️ cell phone
+
+LOW PRIORITY (No Alert):
+   ❌ bottle
+   ❌ cup
+   ❌ chair
+   ❌ laptop
+   ❌ keyboard
+   ❌ mouse
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 TIPS FOR BEST RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. LIGHTING
+   ✓ Good lighting improves detection accuracy
+   ✓ Avoid backlighting (camera facing window)
+   ✓ Indoor lighting works well
+
+2. CAMERA POSITION
+   ✓ Position camera to see full objects
+   ✓ Avoid extreme angles
+   ✓ Keep objects in center of frame
+
+3. DETECTION SETTINGS
+   ✓ Lower confidence threshold to detect more
+   ✓ Increase FPS for faster detection
+   ✓ Use ALL Objects Mode for best coverage
+
+4. EMAIL ALERTS
+   ✓ Check spam folder if emails not arriving
+   ✓ Use "Test Email Alert" to verify setup
+   ✓ Reset detected threats to re-test
+
+5. RF DETECTION
+   ✓ Press Ctrl+F5 if SDR shows "Not Available"
+   ✓ Keep RTL-SDR dongle connected
+   ✓ Use "Manual RF Scan" to test
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 ENJOY YOUR INTEGRATED SURVEILLANCE SYSTEM!
+═══════════════════════════════════════════════════════════════════════════════
+
+You now have a complete understanding of what to expect when using the system.
+
+Start detecting threats and receiving automatic email alerts!
+
+For detailed technical information, see:
+   - COMPLETE_SYSTEM_READY.txt
+   - INTEGRATION_SUMMARY.txt
+   - QUICK_START_INTEGRATED.txt
+
+═══════════════════════════════════════════════════════════════════════════════

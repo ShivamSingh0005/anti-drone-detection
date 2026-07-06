@@ -1,0 +1,150 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║          🎯 ALL OBJECTS MODE - DETECTS EVERYTHING! 🎯        ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✨ NEW FEATURE ADDED! ✨
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌟 "ALL Objects Mode" Button
+
+This NEW button combines BOTH detection systems:
+  ✓ Web Models (80+ everyday objects)
+  ✓ Your Trained Model (4 surveillance classes)
+
+Result: Detects EVERYTHING at the same time!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 WHAT IT DETECTS:
+
+Everyday Objects (from Web Models):
+  🍾 bottle          📱 cell phone      💼 handbag
+  🎒 backpack        💻 laptop          ⌨️ keyboard
+  🖱️ mouse           📚 book            ⏰ clock
+  🪑 chair           🛋️ couch           🛏️ bed
+  🍽️ dining table    🚗 car             🏍️ motorcycle
+  👤 person          🐕 dog             🐈 cat
+  And 60+ more!
+
+Surveillance Objects (from Trained Model):
+  🦌 Animal          (98.4% accuracy)
+  🌲 Forest          (89.0% accuracy)
+  🔫 Militant        (88.6% accuracy) ⚠️
+  🚁 UAV-Drone       (95.9% accuracy) ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 HOW TO USE:
+
+1. Refresh your browser (F5 or Ctrl+R)
+
+2. Click the "ALL Objects Mode" button
+   (Green gradient button with infinity symbol ∞)
+
+3. Click "Start Detection"
+
+4. Point camera at ANY object!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 VISUAL INDICATORS:
+
+Objects will be labeled with:
+  🌐 = Detected by Web Models (everyday objects)
+  ⭐ = Detected by Trained Model (surveillance)
+
+Colors:
+  🟢 Green = Normal everyday objects
+  🟡 Yellow = Potential threats (person, car, etc.)
+  🟠 Orange = Medium threats
+  🔴 Red = Critical threats (militant, drone)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 BENEFITS:
+
+✓ No need to switch between models
+✓ Detects everything in one go
+✓ Best of both worlds
+✓ Automatic duplicate removal
+✓ Smart threat detection
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 BUTTON COMPARISON:
+
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│  Button              Detects                                │
+│  ──────              ───────                                │
+│                                                             │
+│  🔵 COCO-SSD         80+ everyday objects only             │
+│  ⚡ YOLOv8           80+ everyday objects only             │
+│  🔀 Hybrid Mode      80+ everyday objects only             │
+│  ⭐ Trained Model    4 surveillance classes only           │
+│  ∞ ALL Objects      EVERYTHING (84+ total classes!) ✓     │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK START:
+
+1. Open: http://localhost:8080
+
+2. Refresh page (F5)
+
+3. Click: "ALL Objects Mode" button (green gradient)
+
+4. Click: "Start Detection"
+
+5. Point camera at:
+   - Bottle → Detects ✓
+   - Phone → Detects ✓
+   - Laptop → Detects ✓
+   - Person → Detects ✓
+   - Animal → Detects ✓
+   - Drone → Detects ✓
+   - EVERYTHING → Detects ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ TECHNICAL DETAILS:
+
+How it works:
+1. Runs web models for everyday objects
+2. Runs trained model for surveillance
+3. Combines results intelligently
+4. Removes duplicate detections
+5. Displays everything with proper labels
+
+Performance:
+- Slightly slower than single models
+- But detects EVERYTHING
+- Smart duplicate removal
+- Optimized for real-time use
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 RECOMMENDATION:
+
+Use "ALL Objects Mode" as your default!
+
+It's the most comprehensive detection mode that combines:
+  ✓ 80+ everyday objects (bottles, bags, phones, etc.)
+  ✓ 4 high-accuracy surveillance classes
+  ✓ Smart duplicate removal
+  ✓ Automatic threat classification
+
+Perfect for:
+  ✓ General surveillance
+  ✓ Security monitoring
+  ✓ Object inventory
+  ✓ Comprehensive detection
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Now you can detect EVERYTHING with one click! 🎉

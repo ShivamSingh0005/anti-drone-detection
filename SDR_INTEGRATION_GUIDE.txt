@@ -1,0 +1,339 @@
+═══════════════════════════════════════════════════════════════
+  SDR INTEGRATION COMPLETE GUIDE
+═══════════════════════════════════════════════════════════════
+
+✅ WHAT IS SDR?
+
+SDR (Software Defined Radio) adds RF (Radio Frequency) signal 
+detection to your surveillance system. It can detect:
+
+• 🚁 Drone control signals (2.4 GHz)
+• 📹 Drone video transmission (5.8 GHz)
+• 📻 Walkie-talkies and radios (400-470 MHz)
+• 📱 Cellular signals
+• 📶 WiFi devices
+
+═══════════════════════════════════════════════════════════════
+  🎯 KEY FEATURES
+═══════════════════════════════════════════════════════════════
+
+1. VISUAL + RF CORRELATION
+   - Detects drones visually AND via RF signals
+   - Higher confidence when both methods detect same threat
+   - Reduces false positives
+
+2. THREAT CORRELATION
+   - Drone detected visually + RF signal = CRITICAL threat
+   - Person detected + communication signal = HIGH threat
+   - Automatic email alerts for correlated threats
+
+3. DUAL MODE OPERATION
+   - Hardware Mode: Uses real RTL-SDR device
+   - Simulator Mode: Demo mode without hardware
+
+═══════════════════════════════════════════════════════════════
+  🚀 QUICK START
+═══════════════════════════════════════════════════════════════
+
+OPTION 1: Without SDR Hardware (Simulator Mode)
+------------------------------------------------
+Just run the system normally - SDR will work in demo mode!
+
+1. Double-click: START_WITH_SDR.bat
+2. Wait for all services to start
+3. Website opens automatically
+4. SDR runs in simulator mode (generates demo signals)
+
+OPTION 2: With RTL-SDR Hardware
+--------------------------------
+1. Install RTL-SDR drivers (see below)
+2. Plug in RTL-SDR device
+3. Install Python dependencies:
+   pip install pyrtlsdr numpy flask flask-cors
+4. Run: START_WITH_SDR.bat
+5. SDR will use real hardware
+
+═══════════════════════════════════════════════════════════════
+  🔧 HARDWARE SETUP (Optional)
+═══════════════════════════════════════════════════════════════
+
+RECOMMENDED HARDWARE:
+---------------------
+• RTL-SDR Blog V3 ($35)
+  - Frequency: 500 kHz - 1.7 GHz
+  - Best value for money
+  - Buy: https://www.rtl-sdr.com/
+
+• NooElec NESDR Smart ($25)
+  - Good alternative
+  - Compact design
+
+ANTENNA:
+--------
+• Wideband antenna (included with RTL-SDR)
+• For better drone detection: 2.4 GHz antenna
+• For FPV drones: 5.8 GHz antenna
+
+DRIVER INSTALLATION:
+--------------------
+
+Windows:
+1. Download Zadig: https://zadig.akeo.ie/
+2. Plug in RTL-SDR
+3. Run Zadig
+4. Select "RTL2838UHIDIR" device
+5. Install "WinUSB" driver
+6. Done!
+
+Linux/Raspberry Pi:
+sudo apt-get install rtl-sdr librtlsdr-dev
+sudo pip install pyrtlsdr
+
+Test Installation:
+rtl_test
+(Should show: "Found 1 device(s)")
+
+═══════════════════════════════════════════════════════════════
+  📊 HOW TO USE
+═══════════════════════════════════════════════════════════════
+
+1. START THE SYSTEM
+   - Run: START_WITH_SDR.bat
+   - All 5 services will start
+   - Website opens automatically
+
+2. CHECK SDR STATUS
+   - Look for "SDR / RF Detection" section
+   - Should show: "SDR Active" (green)
+   - Or: "SDR Not Available" (gray) if no hardware
+
+3. VIEW RF DETECTIONS
+   - RF signals appear in real-time
+   - Shows: Band, Signal count, Power level
+   - Updates every 3 seconds
+
+4. CORRELATED THREATS
+   - When visual + RF match, shows red alert
+   - Example: "UAV-Drone - CRITICAL confidence"
+   - Automatic email sent for critical threats
+
+5. MANUAL RF SCAN
+   - Click "Manual RF Scan" button
+   - Scans 2.4 GHz band
+   - Results appear immediately
+
+═══════════════════════════════════════════════════════════════
+  🎯 DETECTION EXAMPLES
+═══════════════════════════════════════════════════════════════
+
+SCENARIO 1: Drone Detection
+----------------------------
+Visual: Detects drone in camera
+RF: Detects 2.4 GHz control signal
+Result: ⚠️ CRITICAL - UAV-Drone (Visual + RF)
+Action: Email alert sent automatically
+
+SCENARIO 2: Person with Radio
+------------------------------
+Visual: Detects person
+RF: Detects walkie-talkie signal (400 MHz)
+Result: ⚠️ HIGH - Person with Communication Device
+Action: Email alert sent
+
+SCENARIO 3: WiFi Device
+-----------------------
+Visual: Nothing detected
+RF: Detects WiFi signal (2.4 GHz)
+Result: LOW - WiFi device nearby
+Action: Logged only, no alert
+
+═══════════════════════════════════════════════════════════════
+  📈 FREQUENCY BANDS MONITORED
+═══════════════════════════════════════════════════════════════
+
+Band                Frequency       Purpose
+────────────────────────────────────────────────────────────
+🚁 Drone Control    2.4-2.5 GHz    DJI, Parrot drones
+📹 Drone Video      5.7-5.9 GHz    FPV video feed
+📶 WiFi 2.4G        2.4-2.5 GHz    WiFi devices
+📶 WiFi 5G          5.15-5.85 GHz  5 GHz WiFi
+📱 Cellular         850-1900 MHz   Mobile phones
+📻 Walkie-Talkie    400-470 MHz    UHF radios
+
+═══════════════════════════════════════════════════════════════
+  🔍 UNDERSTANDING THE UI
+═══════════════════════════════════════════════════════════════
+
+SDR STATUS BOX:
+--------------
+"SDR Active - Threat: HIGH"
+  ↑ System working    ↑ Current threat level
+
+"Total Detections: 15 | Drone: 3 | Comm: 2"
+  ↑ All signals  ↑ Drone signals  ↑ Communication
+
+RF DETECTIONS BOX:
+------------------
+Shows recent signals grouped by type:
+  🚁 Drone Control: 2 signal(s)
+     Max Power: -45.2 dB
+  
+  📻 Radio: 1 signal(s)
+     Max Power: -52.1 dB
+
+CORRELATED THREATS BOX (Red):
+------------------------------
+Only appears when visual + RF match:
+  ⚠️ CORRELATED THREATS
+  UAV-Drone
+  Confidence: CRITICAL
+  Evidence: Visual detection, RF signature detected
+
+═══════════════════════════════════════════════════════════════
+  🛠️ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+PROBLEM: "SDR Not Available"
+SOLUTION:
+  - Normal! System works in simulator mode
+  - To use real hardware, install RTL-SDR
+  - See "Hardware Setup" section above
+
+PROBLEM: SDR Service won't start
+SOLUTION:
+  - Check if port 5002 is available
+  - Install dependencies: pip install flask flask-cors
+  - For hardware: pip install pyrtlsdr numpy
+
+PROBLEM: No RF detections showing
+SOLUTION:
+  - In simulator mode: Detections are random (demo)
+  - With hardware: Check antenna connection
+  - Click "Refresh RF Data" button
+  - Check SDR service console for errors
+
+PROBLEM: "Failed to initialize RTL-SDR"
+SOLUTION:
+  - Check USB connection
+  - Install drivers (see Hardware Setup)
+  - Test with: rtl_test
+  - Try different USB port
+
+PROBLEM: High CPU usage
+SOLUTION:
+  - Normal for SDR scanning
+  - Reduce scan frequency in sdr_service.py
+  - Use simulator mode instead
+
+═══════════════════════════════════════════════════════════════
+  ⚙️ CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+ADJUST DETECTION SENSITIVITY:
+-----------------------------
+Edit: edge_system/sdr_service.py
+
+Line 25: self.threshold_db = -60
+  Lower value = more sensitive (more detections)
+  Higher value = less sensitive (fewer detections)
+  
+  Recommended:
+    -70 dB = Very sensitive
+    -60 dB = Normal (default)
+    -50 dB = Less sensitive
+
+CHANGE SCAN FREQUENCY:
+----------------------
+Edit: edge_system/sdr_service.py
+
+Line 80: time.sleep(2)  # Scan every 2 seconds
+  
+  Faster: time.sleep(1)  # More CPU usage
+  Slower: time.sleep(5)  # Less CPU usage
+
+═══════════════════════════════════════════════════════════════
+  📊 SYSTEM ARCHITECTURE
+═══════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────┐
+│                    WEB INTERFACE                        │
+│                  (Port 8080)                            │
+│  • Visual Detection Display                             │
+│  • RF Detection Display                                 │
+│  • Correlated Threats                                   │
+└────────────┬────────────────────────────────────────────┘
+             │
+    ┌────────┴────────┐
+    │                 │
+┌───▼────────┐  ┌────▼──────────┐
+│ ML Service │  │  SDR Service  │
+│ (Port 5001)│  │  (Port 5002)  │
+│            │  │               │
+│ • YOLO     │  │ • RF Scanning │
+│ • Detection│  │ • Correlation │
+└────────────┘  └───────────────┘
+                      │
+                ┌─────▼──────┐
+                │  RTL-SDR   │
+                │  Hardware  │
+                │ (Optional) │
+                └────────────┘
+
+═══════════════════════════════════════════════════════════════
+  ⚖️ LEGAL NOTICE
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT: SDR usage is subject to local laws!
+
+LEGAL USES:
+✅ Receiving signals (passive monitoring)
+✅ Monitoring your own property
+✅ Security research
+✅ Educational purposes
+
+ILLEGAL USES:
+❌ Transmitting without license
+❌ Intercepting private communications
+❌ Jamming signals
+❌ Unauthorized surveillance
+
+Always comply with local regulations regarding RF monitoring!
+
+═══════════════════════════════════════════════════════════════
+  📚 ADDITIONAL RESOURCES
+═══════════════════════════════════════════════════════════════
+
+RTL-SDR Documentation:
+https://www.rtl-sdr.com/
+
+Python RTL-SDR Library:
+https://pyrtlsdr.readthedocs.io/
+
+SDR Software:
+• GQRX (Linux/Mac)
+• SDR# (Windows)
+• CubicSDR (Cross-platform)
+
+Learning Resources:
+• RTL-SDR Tutorial: https://www.rtl-sdr.com/rtl-sdr-quick-start-guide/
+• RF Basics: https://www.electronics-notes.com/
+
+═══════════════════════════════════════════════════════════════
+  ✅ SUMMARY
+═══════════════════════════════════════════════════════════════
+
+Your system now has:
+✓ Visual threat detection (camera)
+✓ RF signal detection (SDR)
+✓ Threat correlation (visual + RF)
+✓ Email alerts for critical threats
+✓ Real-time monitoring
+✓ Works with or without SDR hardware
+
+To start:
+1. Run: START_WITH_SDR.bat
+2. Open: http://localhost:8080
+3. Start detection
+4. Monitor threats!
+
+═══════════════════════════════════════════════════════════════

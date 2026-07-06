@@ -1,0 +1,55 @@
+✅ SYSTEM UPDATED - Detection Now Shows ALL Objects!
+
+🔧 Changes Made:
+
+1. ✅ System now DETECTS and DISPLAYS all objects:
+   - Bottles, cups, phones, laptops, keyboards, mice
+   - Chairs, tables, books, clocks
+   - Backpacks, handbags, umbrellas
+   - And 80+ other everyday objects!
+
+2. ✅ Humans (persons) are STILL detected and shown
+
+3. ✅ Email alerts ONLY trigger for actual threats:
+   - person
+   - car, truck, bus, motorcycle
+   - airplane, drone
+   - bird
+
+4. ✅ Lowered confidence threshold from 70% to 60%
+   - More sensitive detection
+   - Will catch more objects
+
+📋 How It Works Now:
+
+- ALL objects detected by AI are shown with bounding boxes
+- Each object shows its name and confidence percentage
+- Color coding:
+  * 🔴 RED = Critical threats (drone, airplane)
+  * 🟠 ORANGE = High threats (person)
+  * 🟡 YELLOW = Medium threats (vehicles)
+  * 🟢 GREEN = Normal objects (everything else)
+
+- Email alerts only sent for threat objects
+- You can see everything the AI detects in real-time!
+
+🔄 To Apply Changes:
+
+Simply REFRESH your browser page (F5 or Ctrl+R)
+
+The system will reload with the new detection settings!
+
+---
+
+Example objects you'll now see:
+✓ Person (with alert)
+✓ Cell phone
+✓ Laptop
+✓ Bottle
+✓ Cup
+✓ Book
+✓ Chair
+✓ Keyboard
+✓ Mouse
+✓ Backpack
+✓ And many more!

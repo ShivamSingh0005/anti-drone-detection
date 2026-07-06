@@ -1,0 +1,17 @@
+# SDR Service Dependencies
+flask==2.3.0
+flask-cors==4.0.0
+numpy==1.24.3
+
+# Optional: For real RTL-SDR hardware
+# Uncomment if you have RTL-SDR device:
+# pyrtlsdr==0.2.93
+
+# Note: pyrtlsdr requires librtlsdr to be installed on your system
+# 
+# Windows: Install with Zadig (see SDR_INTEGRATION_GUIDE.txt)
+# Linux: sudo apt-get install rtl-sdr librtlsdr-dev
+# Mac: brew install librtlsdr
+#
+# Then install Python package:
+# pip install pyrtlsdr

@@ -1,0 +1,107 @@
+═══════════════════════════════════════════════════════════════
+  SDR INTEGRATION - QUICK START
+═══════════════════════════════════════════════════════════════
+
+🚀 START SYSTEM:
+   Double-click: START_WITH_SDR.bat
+
+📊 SERVICES RUNNING:
+   ✓ Frontend (8080) - Website
+   ✓ ML Service (5001) - YOLO Detection
+   ✓ Backend API (5000) - Main API
+   ✓ Email Server (3000) - Alerts
+   ✓ SDR Service (5002) - RF Detection ⭐ NEW!
+
+🌐 OPEN WEBSITE:
+   http://localhost:8080
+
+═══════════════════════════════════════════════════════════════
+  WHAT'S NEW?
+═══════════════════════════════════════════════════════════════
+
+✨ SDR / RF DETECTION SECTION
+   - Shows RF signals in real-time
+   - Detects drones, radios, WiFi
+   - Updates every 3 seconds
+
+✨ THREAT CORRELATION
+   - Combines visual + RF detection
+   - Higher confidence alerts
+   - Automatic email for critical threats
+
+✨ TWO MODES
+   - Simulator Mode: Works without hardware (demo)
+   - Hardware Mode: Uses RTL-SDR device
+
+═══════════════════════════════════════════════════════════════
+  HOW IT WORKS
+═══════════════════════════════════════════════════════════════
+
+EXAMPLE 1: Drone Detection
+---------------------------
+Camera sees drone → Visual detection ✓
+SDR detects 2.4 GHz signal → RF detection ✓
+Result: ⚠️ CRITICAL THREAT - Email sent!
+
+EXAMPLE 2: Person with Radio
+-----------------------------
+Camera sees person → Visual detection ✓
+SDR detects radio signal → RF detection ✓
+Result: ⚠️ HIGH THREAT - Email sent!
+
+═══════════════════════════════════════════════════════════════
+  USING THE SYSTEM
+═══════════════════════════════════════════════════════════════
+
+1. Start system (START_WITH_SDR.bat)
+2. Configure email address
+3. Click "Start Detection"
+4. Watch for:
+   - Visual detections (bounding boxes)
+   - RF detections (SDR section)
+   - Correlated threats (red alerts)
+
+═══════════════════════════════════════════════════════════════
+  BUTTONS
+═══════════════════════════════════════════════════════════════
+
+"Refresh RF Data" - Update RF detections manually
+"Manual RF Scan" - Scan 2.4 GHz band now
+
+═══════════════════════════════════════════════════════════════
+  HARDWARE (Optional)
+═══════════════════════════════════════════════════════════════
+
+Want real RF detection?
+1. Buy RTL-SDR ($25-35)
+2. Install drivers (see SDR_INTEGRATION_GUIDE.txt)
+3. Plug in USB
+4. Restart system
+
+Without hardware? No problem!
+System works in simulator mode (demo signals)
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+"SDR Not Available" → Normal! Using simulator mode
+No RF detections → Click "Refresh RF Data"
+Service won't start → Check port 5002 available
+
+Full guide: SDR_INTEGRATION_GUIDE.txt
+
+═══════════════════════════════════════════════════════════════
+  READY!
+═══════════════════════════════════════════════════════════════
+
+Your surveillance system now has:
+✓ Visual detection (camera)
+✓ RF detection (SDR) ⭐ NEW!
+✓ Threat correlation ⭐ NEW!
+✓ Email alerts
+✓ Real-time monitoring
+
+Run START_WITH_SDR.bat to begin!
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,186 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║     🎯 THREAT DETECTION SYSTEM - FULLY OPERATIONAL 🎯        ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ ALL SYSTEMS RUNNING!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 WEBSITE: http://localhost:8080
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 RUNNING SERVICES:
+
+  ✓ ML Service (Trained Model)  → Port 5001
+    - YOLOv8n 4-Class Model
+    - 92.96% mAP@0.5 Accuracy
+    - Classes: Animal, Forest, Militant, UAV-Drone
+
+  ✓ Backend API                 → Port 5000
+    - Email alerts
+    - Data storage
+    - WebSocket support
+
+  ✓ Frontend Server             → Port 8080
+    - Web interface
+    - Real-time detection
+    - Live threat map
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎮 HOW TO USE:
+
+1. Website should be open in your browser
+   (If not, go to: http://localhost:8080)
+
+2. You'll see 4 MODEL BUTTONS at the top:
+   
+   🔵 COCO-SSD        - Fast, 80+ objects
+   ⚡ YOLOv8          - Enhanced detection
+   🔀 Hybrid Mode     - Combined models
+   ⭐ Trained Model   - YOUR 92.96% mAP model ← USE THIS!
+
+3. Click the "Trained Model (92.96% mAP)" button
+   - This activates YOUR custom-trained model
+   - Specialized for surveillance
+   - High accuracy detection
+
+4. Click "Start Detection"
+   - Allow camera access
+   - AI will detect threats in real-time!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 WHAT YOUR TRAINED MODEL DETECTS:
+
+  🦌 Animal    (98.4% AP50)  - Wildlife, pets
+  🌲 Forest    (89.0% AP50)  - Vegetation, trees
+  🔫 Militant  (88.6% AP50)  - Armed personnel ⚠️
+  🚁 UAV-Drone (95.9% AP50)  - Drones, UAVs ⚠️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📧 EMAIL ALERTS:
+
+  1. Click "Set Email Address" in control panel
+  2. Enter your email
+  3. Automatic alerts for threats detected!
+
+  Alert Triggers:
+  - Militant detected  → CRITICAL alert 🔴
+  - UAV-Drone detected → CRITICAL alert 🔴
+  - Animal detected    → MEDIUM alert 🟡
+  - Forest detected    → LOW alert 🟢
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 DETECTION MODES COMPARISON:
+
+┌─────────────────┬──────────────┬────────────────┐
+│ Feature         │ Web Models   │ Trained Model  │
+├─────────────────┼──────────────┼────────────────┤
+│ Classes         │ 80+ objects  │ 4 specialized  │
+│ Accuracy        │ ~70-80%      │ 92.96% mAP     │
+│ Setup Required  │ None         │ Python service │
+│ Best For        │ General use  │ Surveillance   │
+│ Speed           │ Fast         │ Very Fast      │
+└─────────────────┴──────────────┴────────────────┘
+
+Recommendation: Use TRAINED MODEL for surveillance!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 FEATURES AVAILABLE:
+
+  ✓ Real-time AI threat detection
+  ✓ Multiple detection models
+  ✓ Live threat map with markers
+  ✓ Email alerts for threats
+  ✓ Threat heatmap visualization
+  ✓ Detection statistics
+  ✓ Snapshot capture
+  ✓ Voice alerts (optional)
+  ✓ Sound detection (optional)
+  ✓ Weather threat assessment
+  ✓ Data export (JSON)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ SETTINGS YOU CAN ADJUST:
+
+  • Confidence Threshold (40-100%)
+  • Detection FPS (1-10 FPS)
+  • NMS Threshold (0-100%)
+  • Email alert cooldown
+  • Threat timeout period
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛑 TO STOP THE SYSTEM:
+
+  Close the terminal windows or press Ctrl+C in each
+
+  Or run:
+  taskkill /F /IM python.exe
+  taskkill /F /IM node.exe
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION:
+
+  • TRAINED_MODEL_GUIDE.md  - Complete guide
+  • START_SYSTEM.md          - Basic usage
+  • QUICK_REFERENCE.txt      - Quick tips
+  • CHANGES_MADE.txt         - Recent updates
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 TIPS FOR BEST RESULTS:
+
+  1. Use good lighting for better detection
+  2. Keep objects in clear view
+  3. Adjust confidence threshold if needed
+  4. Lower FPS if system is slow
+  5. Use trained model for surveillance scenarios
+  6. Switch to web models for everyday objects
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 TROUBLESHOOTING:
+
+  Camera not working?
+  → Check browser permissions
+  → Refresh the page
+  → Try different browser
+
+  Trained model not available?
+  → Check if ML service is running (port 5001)
+  → Look for errors in ML service terminal
+
+  No detections?
+  → Lower confidence threshold
+  → Ensure objects are in trained classes
+  → Check camera focus and lighting
+
+  Slow performance?
+  → Lower FPS slider
+  → Close other applications
+  → Use faster computer
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 ENJOY YOUR AI-POWERED SURVEILLANCE SYSTEM! 🎉
+
+Your system is now running with:
+  ✓ Professional-grade trained model (92.96% mAP)
+  ✓ Real-time threat detection
+  ✓ Email alerts
+  ✓ Live mapping
+  ✓ Multiple detection modes
+
+Ready to detect threats! 🛡️
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

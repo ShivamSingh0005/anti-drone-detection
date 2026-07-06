@@ -1,0 +1,171 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║           📋 AFTER TRAINING COMPLETE - INSTRUCTIONS 📋                     ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ STEP 1: COPY TRAINED FILES TO YOUR DATASET FOLDER
+═══════════════════════════════════════════════════════════════════════════════
+
+EASY METHOD (Recommended):
+1. Double-click: COPY_TRAINED_FILES.bat
+2. Press any key to confirm
+3. Files will be copied automatically!
+4. Folder will open showing your trained files
+
+DESTINATION:
+All files will be copied to:
+   C:\Users\LENOVO\OneDrive\Desktop\anti-drone detection\trained_model\
+
+═══════════════════════════════════════════════════════════════════════════════
+📁 WHAT FILES WILL BE COPIED
+═══════════════════════════════════════════════════════════════════════════════
+
+📂 trained_model\
+├── weights\
+│   ├── best.pt        ← 🎯 YOUR TRAINED MODEL (use this!)
+│   └── last.pt        ← Last checkpoint
+├── results.csv        ← Training metrics per epoch
+├── results.png        ← Training curves graph
+├── confusion_matrix.png ← Accuracy visualization
+├── F1_curve.png       ← F1 score curve
+├── P_curve.png        ← Precision curve
+├── R_curve.png        ← Recall curve
+├── PR_curve.png       ← Precision-Recall curve
+└── args.yaml          ← Training configuration
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 MANUAL METHOD (Alternative)
+═══════════════════════════════════════════════════════════════════════════════
+
+If you prefer to copy manually:
+
+SOURCE LOCATION:
+   C:\Users\LENOVO\Downloads\yolo_trained_model_surveillance_system-main\edge_system\runs\detect\train10\
+
+DESTINATION:
+   C:\Users\LENOVO\OneDrive\Desktop\anti-drone detection\trained_model\
+
+STEPS:
+1. Open File Explorer
+2. Navigate to source location above
+3. Select all files and folders
+4. Copy (Ctrl+C)
+5. Navigate to your dataset folder
+6. Create new folder called "trained_model"
+7. Paste inside (Ctrl+V)
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 CHECK YOUR TRAINING RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+OPEN THESE FILES:
+
+1. results.csv - Excel spreadsheet with metrics
+   - Shows loss, mAP, precision, recall per epoch
+   - Look for final mAP@0.5 value (higher is better)
+
+2. results.png - Visual training curves
+   - Should show decreasing losses
+   - Should show increasing mAP (accuracy)
+
+3. confusion_matrix.png - Shows model accuracy
+   - Diagonal values should be high (correct predictions)
+   - Off-diagonal should be low (incorrect predictions)
+
+GOOD TRAINING INDICATORS:
+✓ mAP@0.5 > 70% (acceptable)
+✓ mAP@0.5 > 85% (good)
+✓ mAP@0.5 > 90% (excellent)
+✓ Losses decreased steadily
+✓ No overfitting (train and val losses similar)
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 USE YOUR TRAINED MODEL
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Use in Surveillance System
+
+1. Navigate to: edge_system\ml_service.py
+2. Find line: model = YOLO('yolov8n_4class_best.pt')
+3. Change to: model = YOLO('C:/Users/LENOVO/OneDrive/Desktop/anti-drone detection/trained_model/weights/best.pt')
+4. Restart ML service
+
+OPTION 2: Test Your Model
+
+Create test script (test_my_model.py):
+```python
+from ultralytics import YOLO
+
+# Load your trained model
+model = YOLO('C:/Users/LENOVO/OneDrive/Desktop/anti-drone detection/trained_model/weights/best.pt')
+
+# Test on image
+results = model('path/to/test/image.jpg')
+
+# Show results
+results[0].show()
+
+# Print detections
+for r in results:
+    print(f"Detected {len(r.boxes)} objects")
+    for box in r.boxes:
+        cls = int(box.cls[0])
+        conf = float(box.conf[0])
+        print(f"  - Class: {model.names[cls]}, Confidence: {conf:.2f}")
+```
+
+OPTION 3: Test on Video
+```python
+from ultralytics import YOLO
+
+model = YOLO('C:/Users/LENOVO/OneDrive/Desktop/anti-drone detection/trained_model/weights/best.pt')
+
+# Process video
+results = model('path/to/video.mp4', save=True)
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+📦 BACKUP YOUR MODEL
+═══════════════════════════════════════════════════════════════════════════════
+
+IMPORTANT: Keep a backup of best.pt!
+
+1. Copy best.pt to USB drive
+2. Upload to Google Drive / OneDrive
+3. Keep original in dataset folder
+
+Model file is small (~5-6 MB) but contains hours of training!
+
+═══════════════════════════════════════════════════════════════════════════════
+🔄 NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ Copy trained files (run COPY_TRAINED_FILES.bat)
+2. ✅ Check results.csv and results.png
+3. ✅ Verify mAP@0.5 score
+4. ✅ Test model on sample images
+5. ✅ Integrate into surveillance system
+6. ✅ Backup best.pt file
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ best.pt is automatically saved when validation accuracy improves
+✓ last.pt is the final checkpoint (use if training was interrupted)
+✓ Model works with any YOLO-compatible application
+✓ You can continue training: model.train(resume='last.pt')
+✓ Export to other formats: model.export(format='onnx')
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 CONGRATULATIONS!
+═══════════════════════════════════════════════════════════════════════════════
+
+You've successfully trained a custom YOLOv11n drone detection model!
+
+Your model can now detect drones/UAVs in images and videos with the accuracy
+you trained it for.
+
+═══════════════════════════════════════════════════════════════════════════════
