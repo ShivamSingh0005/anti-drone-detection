@@ -1,0 +1,60 @@
+# Git
+.git
+.gitignore
+.github
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Models (too large)
+*.pt
+*.pth
+*.onnx
+
+# Training outputs
+runs/
+weights/
+
+# Node
+node_modules/
+npm-debug.log
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation (not needed in container)
+*.md
+*.txt
+docs/
+
+# Test files
+tests/
+*.test.js
+*.spec.py
+
+# Large data files
+dataset/
+data/
+*.zip
+*.tar.gz

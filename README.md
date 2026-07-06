@@ -1,13 +1,52 @@
 # 🚁 Anti-Drone Detection & Surveillance System
 
-[![YOLOv11](https://img.shields.io/badge/YOLOv11-Ultralytics-blue)](https://github.com/ultralytics/ultralytics)
-[![Python](https://img.shields.io/badge/Python-3.8%2B-green)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<div align="center">
 
-A complete AI-powered anti-drone detection and surveillance system combining **YOLOv8n (4-class)** and **YOLOv11n (drone-specific)** models with RTL-SDR radio frequency detection for comprehensive threat monitoring.
+[![YOLOv11](https://img.shields.io/badge/YOLOv11-Ultralytics-blue?style=for-the-badge)](https://github.com/ultralytics/ultralytics)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-green?style=for-the-badge&logo=python)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-16%2B-339933?style=for-the-badge&logo=node.js)](https://nodejs.org/)
 
-![System Architecture](https://img.shields.io/badge/Architecture-Edge%20Computing-orange)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-success)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge)](https://github.com/ShivamSingh0005/anti-drone-detection)
+[![Architecture](https://img.shields.io/badge/Architecture-Edge%20Computing-orange?style=for-the-badge)](https://github.com/ShivamSingh0005/anti-drone-detection)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](http://makeapullrequest.com)
+
+### 🎯 AI-Powered Drone Detection with Computer Vision + Radio Frequency Analysis
+
+*A complete surveillance system combining YOLOv8n/YOLOv11n deep learning models with RTL-SDR hardware for comprehensive aerial threat monitoring*
+
+[Features](#-features) • [Demo](#-demo) • [Installation](#-quick-start) • [Documentation](#-project-structure) • [Contributing](#-contributing)
+
+---
+
+</div>
+
+## 📸 Demo
+
+<div align="center">
+
+### System Dashboard
+> Real-time detection interface with multi-model support
+
+### Detection Results
+> YOLOv8n 4-Class Model: **92.96% mAP@0.5**
+> 
+> YOLOv11n Custom Model: **50 epochs trained on 768 images**
+
+### Training Curves
+> Loss reduction: 52.72 → 0.0000 (99.999% improvement)
+
+</div>
+
+---
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=ShivamSingh0005/anti-drone-detection&type=Date)](https://star-history.com/#ShivamSingh0005/anti-drone-detection&Date)
+
+---
+
+A complete AI-powered anti-drone detection and surveillance system combining **YOLOv8n (4-class)** and **YOLOv11n (drone-specific)** models with RTL-SDR radio frequency detection for comprehensive threat monitoring
 
 ---
 
