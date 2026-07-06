@@ -21,20 +21,33 @@
 
 </div>
 
-## 📸 Demo
+## 📦 Download Trained Models
+
+**All trained models and training results are available in [Releases](https://github.com/ShivamSingh0005/anti-drone-detection/releases)**
+
+### YOLOv11n Custom Drone Detection Model
+- **best.pt** (5.5 MB) - Best performing model ⭐
+- **last.pt** (5.5 MB) - Final checkpoint
+- Training curves, confusion matrix, and all performance graphs included
+
+### Model Performance
+- **Training**: 768 images, 50 epochs (~78 min)
+- **Loss Reduction**: 52.72 → 0.0000 (99.999%)
+- **GPU**: NVIDIA RTX 3050 6GB
+
+[📥 Download Models from Releases](https://github.com/ShivamSingh0005/anti-drone-detection/releases)
+
+---
+
+## 📸 Training Results
 
 <div align="center">
 
-### System Dashboard
-> Real-time detection interface with multi-model support
+![Training Curves](https://via.placeholder.com/800x400/0066cc/ffffff?text=Training+Curves+-+See+Releases)
+*Loss, mAP, Precision, Recall curves available in Releases*
 
-### Detection Results
-> YOLOv8n 4-Class Model: **92.96% mAP@0.5**
-> 
-> YOLOv11n Custom Model: **50 epochs trained on 768 images**
-
-### Training Curves
-> Loss reduction: 52.72 → 0.0000 (99.999% improvement)
+![Confusion Matrix](https://via.placeholder.com/400x400/00cc66/ffffff?text=Confusion+Matrix+-+See+Releases)
+*Model accuracy visualization in Releases*
 
 </div>
 
