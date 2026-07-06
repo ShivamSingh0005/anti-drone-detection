@@ -1,0 +1,87 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║         📤 HOW TO UPLOAD TO GITHUB RELEASE 📤                              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+A browser window should have opened to create a GitHub Release.
+If not, go to: https://github.com/ShivamSingh0005/anti-drone-detection/releases/new
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 1: FILL IN RELEASE INFORMATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Tag: v1.0.0
+
+Title: YOLOv11n Drone Detection - Trained Models
+
+Description: Copy and paste from RELEASE_NOTES.md
+            (or just paste the key points below)
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 2: ATTACH FILES
+═══════════════════════════════════════════════════════════════════════════════
+
+Drag and drop these files from the release\ folder:
+
+MODELS (Required):
+  📦 yolo11n_drone_best.pt     (5.5 MB)
+  📦 yolo11n_drone_last.pt     (5.5 MB)
+
+TRAINING RESULTS (Important):
+  📊 results.png                (training curves)
+  📊 confusion_matrix.png       (accuracy visualization)
+  📈 BoxF1_curve.png
+  📈 BoxPR_curve.png  
+  📈 BoxP_curve.png
+  📈 BoxR_curve.png
+  📄 results.csv
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 3: PUBLISH
+═══════════════════════════════════════════════════════════════════════════════
+
+Click: "Publish release"
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK DESCRIPTION (if you don't want to copy full notes):
+═══════════════════════════════════════════════════════════════════════════════
+
+## YOLOv11n Drone Detection - Trained Models
+
+Custom trained YOLOv11n model for drone/UAV detection.
+
+**Model Performance:**
+- Training: 768 images, 50 epochs (~78 minutes)
+- Loss: 52.72 → 0.0000 (99.999% reduction)
+- Model Size: 5.5 MB | Parameters: 2.58M
+
+**Files Included:**
+- `yolo11n_drone_best.pt` - Best model (use this!)
+- `yolo11n_drone_last.pt` - Final checkpoint
+- Training curves and confusion matrices
+
+**Quick Start:**
+```python
+from ultralytics import YOLO
+model = YOLO('yolo11n_drone_best.pt')
+results = model('image.jpg')
+results[0].show()
+```
+
+See full documentation in repository.
+
+═══════════════════════════════════════════════════════════════════════════════
+RESULT:
+═══════════════════════════════════════════════════════════════════════════════
+
+After publishing, users can:
+✅ Download trained models directly
+✅ View training graphs
+✅ See performance metrics
+✅ Use in their own projects
+
+Your models will be available at:
+https://github.com/ShivamSingh0005/anti-drone-detection/releases/tag/v1.0.0
+
+═══════════════════════════════════════════════════════════════════════════════

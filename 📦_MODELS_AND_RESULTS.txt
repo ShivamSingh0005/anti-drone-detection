@@ -1,0 +1,154 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          📦 TRAINED MODELS & TRAINING RESULTS 📦                           ║
+║                    Ready to Upload to GitHub                               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+✅ RELEASE FILES PREPARED
+═══════════════════════════════════════════════════════════════════════════════
+
+All files are in the "release\" folder:
+
+📁 release\
+├── 📂 models\
+│   ├── yolo11n_drone_best.pt  (5.5 MB) ⭐ MAIN MODEL
+│   └── yolo11n_drone_last.pt  (5.5 MB)
+│
+├── 📂 training_results\
+│   ├── results.png              (Training curves)
+│   ├── results.csv              (Raw metrics)
+│   ├── confusion_matrix.png     (Accuracy visualization)
+│   ├── confusion_matrix_normalized.png
+│   ├── BoxF1_curve.png
+│   ├── BoxPR_curve.png
+│   ├── BoxP_curve.png
+│   └── BoxR_curve.png
+│
+├── RELEASE_NOTES.md             (Full description)
+└── UPLOAD_INSTRUCTIONS.txt      (How to upload)
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 MODEL DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+YOLOv11n Custom Drone Detection Model
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Training Dataset: 768 images
+Epochs: 50
+Training Time: ~78 minutes
+Initial Loss: 52.72
+Final Loss: 0.0000
+Improvement: 99.999%
+
+Model Size: 5.5 MB
+Parameters: 2.58M
+GPU: NVIDIA RTX 3050 6GB
+VRAM Usage: 1.43GB
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 TRAINING RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ results.png - Shows:
+   • Loss curves (decreasing perfectly)
+   • mAP (accuracy) progression
+   • Precision and Recall over epochs
+
+✅ confusion_matrix.png - Shows:
+   • Model accuracy per class
+   • True positives vs false positives
+   • Model prediction quality
+
+✅ Performance Curves:
+   • F1 Score
+   • Precision-Recall relationship
+   • Individual precision/recall curves
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 HOW TO UPLOAD TO GITHUB
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Go to GitHub Releases
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+URL: https://github.com/ShivamSingh0005/anti-drone-detection/releases/new
+
+(Browser should have opened automatically)
+
+STEP 2: Fill in Release Form
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tag: v1.0.0
+Title: YOLOv11n Drone Detection - Trained Models
+
+Description: (Copy from RELEASE_NOTES.md or use short version)
+
+STEP 3: Attach Files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Drag and drop ALL files from release\ folder:
+  
+MUST HAVE:
+  ✓ yolo11n_drone_best.pt
+  ✓ yolo11n_drone_last.pt
+  
+IMPORTANT:
+  ✓ results.png (training curves)
+  ✓ confusion_matrix.png
+  
+OPTIONAL BUT RECOMMENDED:
+  ✓ All other performance curves
+
+STEP 4: Publish
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Click "Publish release" button
+
+═══════════════════════════════════════════════════════════════════════════════
+✨ AFTER PUBLISHING
+═══════════════════════════════════════════════════════════════════════════════
+
+Users will see:
+
+📦 Release v1.0.0
+  ├── Assets (10 files)
+  │   ├── yolo11n_drone_best.pt  ⬇️  Download
+  │   ├── yolo11n_drone_last.pt  ⬇️  Download
+  │   ├── results.png            ⬇️  Download
+  │   ├── confusion_matrix.png   ⬇️  Download
+  │   └── ... (all other files)
+  │
+  └── Description with usage instructions
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 WHY RELEASES?
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ GitHub limits: Regular files can't be >100MB
+✓ Best practice: Keep models separate from code
+✓ Easy download: Users get specific versions
+✓ Clear view: Models and graphs displayed prominently
+✓ Professional: Industry standard for ML projects
+
+═══════════════════════════════════════════════════════════════════════════════
+📂 FOLDER LOCATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+Release files folder (opened in Explorer):
+C:\Users\LENOVO\Downloads\yolo_trained_model_surveillance_system-main\edge_system\release\
+
+Original training files:
+C:\Users\LENOVO\Downloads\yolo_trained_model_surveillance_system-main\edge_system\runs\detect\train10\
+
+═══════════════════════════════════════════════════════════════════════════════
+🎉 READY TO UPLOAD!
+═══════════════════════════════════════════════════════════════════════════════
+
+Everything is prepared in the release\ folder.
+
+Just drag and drop to GitHub Releases page! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -32,18 +32,23 @@ env.bak/
 venv.bak/
 
 # PyTorch & Models
-*.pt
-*.pth
+# Allow trained models in specific locations
+!runs/detect/train10/weights/best.pt
+!runs/detect/train10/weights/last.pt
+!models/*.pt
 *.onnx
 *.engine
 *.trt
 *.pb
-runs/
-weights/
-checkpoints/
 
-# YOLO Training Outputs
+# YOLO Training Outputs - Keep trained models
 runs/detect/*
+!runs/detect/train10/
+runs/detect/train10/*
+!runs/detect/train10/weights/
+!runs/detect/train10/*.png
+!runs/detect/train10/*.csv
+!runs/detect/train10/args.yaml
 runs/train/*
 runs/segment/*
 !runs/.gitkeep
@@ -90,10 +95,11 @@ data/
 *.tar.gz
 *.rar
 
-# Images & Videos
+# Images & Videos - Allow training results
 *.jpg
 *.jpeg
-*.png
+!runs/detect/train10/*.png
+!runs/detect/train10/*.jpg
 *.gif
 *.bmp
 *.mp4
