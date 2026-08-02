@@ -46,6 +46,7 @@ Thumbs.db
 # Documentation (not needed in container)
 *.md
 *.txt
+!requirements.txt  
 docs/
 
 # Test files
